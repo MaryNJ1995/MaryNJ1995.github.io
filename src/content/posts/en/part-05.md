@@ -3,6 +3,7 @@ lang: "en"
 part: 5
 slug: "part-05"
 date: "2026-11-16"
+chapter: "rag"
 series: "From Research to Production"
 title: "Top-K in RAG: context is a budget, not a warehouse"
 summary: "📉 \"RAG answers not good enough? Raise Top-K from 5 to 20!\" This is one of the most common pieces of RAG advice, but it often lowers accuracy and raises cost. Here we explain how to give the model more useful evidence with fewer tokens."

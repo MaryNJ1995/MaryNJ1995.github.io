@@ -3,6 +3,7 @@ lang: "en"
 part: 8
 slug: "part-08"
 date: "2026-11-23"
+chapter: "rag"
 series: "From Research to Production"
 title: "Monitoring RAG in production: catching silent degradation"
 summary: "📉 In August 2025, a routing bug affected 16% of Claude Sonnet 4 requests at its worst hour, and Anthropic's own evals didn't catch the drop in quality; users did. Your RAG breaks silently too; here we explain how to find out sooner."

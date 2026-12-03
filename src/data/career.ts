@@ -7,48 +7,52 @@ export type Role = {
 
 export type Job = {
   org: string;
+  orgNote?: string;
   place: string;
   period: string;
   kind: 'industry' | 'academia';
   roles: Role[];
+  summary: string;
   points: string[];
-  tags?: string[];
 };
 
 export const experience: Job[] = [
   {
     org: 'Ifac',
+    orgNote: 'Irish accountancy and advisory firm for farming and agribusiness',
     place: 'Limerick, Ireland · Hybrid',
     period: 'Aug 2026 – Present',
     kind: 'industry',
     roles: [{ title: 'Big Data Analyst (contract)', period: 'Aug 2026 – Present' }],
+    summary: 'Applied AI engagement on the firm’s finance data, from data foundations to a production-grade assistant.',
     points: [
-      'Building a retrieval-augmented (RAG) chatbot over internal finance documents, so staff can ask questions in plain English and get answers grounded in source documents.',
-      'Writing SQL to extract, clean and analyse the financial datasets behind reporting and the chatbot knowledge base.',
-      'Testing LLM answers for accuracy and source grounding before release to business users.',
+      'Designing and delivering a retrieval-augmented assistant that answers staff questions in plain English, grounded in the firm’s internal finance documents.',
+      'Built the SQL data foundations behind reporting and the assistant’s knowledge base.',
+      'Set up accuracy and source-grounding evaluation that every release passes before it reaches business users.',
+      'Lead author of a dataset paper on 25 million double-entry transactions from Irish farms, now under review.',
     ],
-    tags: ['RAG', 'LLMs', 'SQL', 'Finance'],
   },
   {
     org: 'University of Limerick',
+    orgNote: 'Research Ireland Centre for Research Training in AI',
     place: 'Limerick, Ireland',
     period: 'Jan 2024 – Present',
     kind: 'academia',
     roles: [
-      { title: 'Doctoral Researcher, Artificial Intelligence', period: 'Jan 2024 – Present' },
-      { title: 'Teaching Assistant', period: 'Sep 2024 – Present' },
+      { title: 'Doctoral Researcher, Artificial Intelligence (funded)', period: 'Jan 2024 – Present' },
+      { title: 'Teaching, Machine Learning & Database Systems', period: 'Sep 2024 – Present' },
     ],
+    summary: 'Funded research on how large language models keep learning without forgetting, alongside university teaching.',
     points: [
-      'Lead author of a systematic review of parameter-efficient fine-tuning that derives the mathematics behind LoRA and its variants (Artificial Intelligence Review, Springer, Q1).',
-      'Running controlled experiments on continual learning with LoRA, comparing published methods against well-tuned LoRA baselines under equal budgets.',
-      'Built ToxiCleanse RL (PPO with a similarity and toxicity reward model) and co-developed BinocularsLLM, ranked first of 30 teams at PAN 2024.',
-      'Designed a memory-based conversational assistant for the University of Limerick that answers questions by retrieving from official university web content.',
-      'Teaching labs and tutorials for undergraduate and postgraduate modules (see Teaching).',
+      'Research on continual learning for LLMs: predicting when a new task will interfere with existing knowledge and choosing the right protection for each task, benchmarked against well-tuned LoRA baselines under equal budgets.',
+      'Lead author of PEFT Unlocked, a review of parameter-efficient fine-tuning in Artificial Intelligence Review (Springer, Q1).',
+      'Co-developed BinocularsLLM, first of 30 teams at PAN 2024, and led ToxiCleanse RL, a PPO-based detoxification method.',
+      'Teach in Dr. Nikola S. Nikolov’s undergraduate and postgraduate modules on machine learning and database systems.',
     ],
-    tags: ['Continual learning', 'LoRA', 'RL', 'Teaching'],
   },
   {
     org: 'Part AI Research Center',
+    orgNote: 'AI research and product company',
     place: 'Tehran, Iran',
     period: 'Apr 2020 – Oct 2024',
     kind: 'industry',
@@ -56,15 +60,15 @@ export const experience: Job[] = [
       { title: 'Technical Team Lead, Danabot', period: 'Apr 2022 – Oct 2024' },
       { title: 'NLP Researcher / Engineer', period: 'Apr 2020 – Oct 2024' },
     ],
+    summary: 'Four and a half years building LLM and NLP products for banking and healthcare clients, two and a half of them leading the team.',
     points: [
-      'Led the Danabot conversational AI team for two and a half years: turned client and product requirements into research and engineering plans, ran planning, code reviews and retrospectives, and mentored junior and senior engineers.',
-      'Built a multi-agent medical question-answering assistant in LangGraph (disease detection, transcript generation, context-aware answers) that improved reasoning performance by 18% over our earlier system.',
-      'Delivered RAG banking chatbots on fine-tuned LLMs, with vector stores, retrievers and re-rankers so answers stayed grounded in client documents.',
-      'Led research on dialogue state tracking for a flight-booking assistant (NLU and NLG) that reached 90% intent accuracy.',
-      'Shipped bilingual English and Persian NLP services: T5 paraphrase generation, named entity recognition, question answering, stock-market sentiment analysis and a paraphrase-mining service that cleaned and grouped training data.',
-      'Worked with confidential banking and healthcare data under GDPR, and documented medical datasets following FAIR principles so results could be reproduced.',
+      'Led the technical team behind Danabot, a conversational AI platform for banking and healthcare clients: turned client and product requirements into research and engineering plans, and ran planning, code review and retrospectives.',
+      'Mentored junior and senior engineers, and raised delivery risks early with business stakeholders.',
+      'Designed a multi-agent medical question-answering assistant in LangGraph that improved reasoning performance by 18% over the previous system.',
+      'Delivered retrieval-augmented assistants for banking clients on fine-tuned LLMs, grounded in client documents through retrieval and re-ranking.',
+      'Led research on dialogue state tracking for a flight-booking assistant that reached 90% intent accuracy, and shipped bilingual English–Persian language services to production.',
+      'Ran GDPR-compliant preparation and FAIR documentation of confidential healthcare and banking data.',
     ],
-    tags: ['LLMs', 'LangGraph', 'RAG', 'Team leadership'],
   },
 ];
 
@@ -72,10 +76,10 @@ export const education = [
   {
     degree: 'PhD in Computer Science (Artificial Intelligence)',
     school: 'University of Limerick, Ireland',
-    period: 'Jan 2024 – Dec 2027 (expected)',
+    period: '2024 – 2027 (expected)',
     points: [
       'Thesis: Weight optimisation during training of NLP applications.',
-      'Funded by Research Ireland through the Centre for Research Training in Artificial Intelligence (Grant 18/CRT/6223).',
+      'Funded by Research Ireland, Centre for Research Training in Artificial Intelligence (Grant 18/CRT/6223).',
       'Supervisors: Simon Colreavy-Donnelly and Salaheddin Alakkari.',
     ],
   },
@@ -83,70 +87,51 @@ export const education = [
     degree: 'MSc in Computer Engineering (Artificial Intelligence)',
     school: 'Malek Ashtar University of Technology, Iran',
     period: '2018 – 2020',
-    points: ['GPA 19.3 / 20 (3.91 / 4), graduated top of class.', 'Thesis: Authorship identification using AI-based stylometry.'],
+    points: ['Graduated top of class, GPA 19.3 / 20.', 'Thesis: Authorship identification using AI-based stylometry.'],
   },
   {
     degree: 'BSc in Computer Engineering',
     school: 'Buein Zahra Technical University, Iran',
     period: '2013 – 2018',
-    points: ['GPA 16.41 / 20 (3.48 / 4), top 10% of class.', 'Thesis: Intelligent Time Reminder.'],
+    points: ['Top 10% of class, GPA 16.41 / 20.'],
   },
 ];
 
 export type Course = {
   code: string;
   title: string;
-  level: 'Undergraduate' | 'Postgraduate' | 'Undergraduate & postgraduate';
-  term: string;
-  role: string;
+  area: 'Machine learning' | 'Databases & SQL';
+  level: string;
   topics: string[];
+};
+
+export const teachingIntro = {
+  lead: 'Dr. Nikola S. Nikolov',
+  dept: 'Department of Computer Science and Information Systems, University of Limerick',
+  since: 'September 2024',
 };
 
 export const teaching: Course[] = [
   {
+    code: 'CS4168',
+    title: 'Data Mining',
+    area: 'Machine learning',
+    level: 'Undergraduate',
+    topics: ['Supervised and unsupervised learning', 'Classification (ID3, k-NN and beyond)', 'Group machine-learning projects and their assessment'],
+  },
+  {
     code: 'CS6401',
     title: 'Database Systems in Practice',
+    area: 'Databases & SQL',
     level: 'Postgraduate',
-    term: 'Autumn 2026',
-    role: 'Labs & tutorials',
-    topics: [
-      'SQL aggregation and grouping',
-      'Functional dependencies and keys',
-      'SQL injection lab',
-      'Query tuning with indexes',
-      'Transaction management',
-      'NoSQL and distributed data',
-    ],
+    topics: ['SQL querying and aggregation', 'Functional dependencies and keys', 'SQL injection and secure queries', 'Query tuning with indexes', 'Transaction management', 'NoSQL and distributed data'],
   },
   {
     code: 'CS4416',
     title: 'Database Systems',
+    area: 'Databases & SQL',
     level: 'Undergraduate',
-    term: 'Autumn 2026',
-    role: 'Labs, tutorials & exam review',
-    topics: [
-      'Single-table queries, joins and subqueries',
-      'Set operators and data modification',
-      'Views, foreign keys and triggers',
-      'Normal forms and 3NF synthesis',
-      'Exam review on a warehouse database',
-    ],
-  },
-  {
-    code: 'CS4168',
-    title: 'Data Mining',
-    level: 'Undergraduate',
-    term: 'Spring 2026',
-    role: 'Group-project assessment & feedback',
-    topics: ['Classification', 'Group data-mining projects', 'Written feedback'],
-  },
-  {
-    code: 'UL',
-    title: 'NLP, AI, Data Science & Python',
-    level: 'Undergraduate & postgraduate',
-    term: '2024 – 2025',
-    role: 'Labs, tutorials & grading',
-    topics: ['Natural language processing', 'Artificial intelligence', 'Data science', 'Python programming'],
+    topics: ['Joins, subqueries and set operators', 'Views, foreign keys and triggers', 'Normal forms and 3NF synthesis', 'Exam preparation'],
   },
 ];
 
@@ -154,12 +139,12 @@ export const mentoring = [
   {
     title: 'Technical Team Lead, Part AI Research Center',
     period: '2022 – 2024',
-    text: 'Mentored junior and senior engineers through code reviews, planning and one-to-one support.',
+    text: 'Mentored junior and senior engineers through code review, planning and one-to-one support while leading the Danabot team.',
   },
   {
-    title: '«از ریسرچ تا پروداکشن» (From Research to Production)',
+    title: 'From Research to Production · از ریسرچ تا پروداکشن',
     period: '2026 – Present',
-    text: 'A free Persian series on how LLM systems are built, evaluated and run in production, shared with 3,000+ followers on LinkedIn.',
+    text: 'A free Persian series, now also in English, on how LLM systems are built, evaluated and run in production; shared on LinkedIn with 3,000+ followers.',
   },
 ];
 
@@ -171,7 +156,7 @@ export const awards = [
   },
   {
     year: '2024',
-    title: 'Funded PhD position',
+    title: 'Funded doctoral position',
     detail: 'Research Ireland Centre for Research Training in Artificial Intelligence, 2024 – 2027',
   },
   {
@@ -189,17 +174,12 @@ export const awards = [
 export const news = [
   {
     date: 'Nov 2026',
-    text: 'Started «از ریسرچ تا پروداکشن» (From Research to Production), a Persian series on LLM systems in production.',
+    text: 'Launched «از ریسرچ تا پروداکشن» (From Research to Production), a series on running LLM systems in production.',
     href: '/writing/',
   },
   {
-    date: 'Sep 2026',
-    text: 'Teaching labs and tutorials for CS4416 Database Systems and CS6401 Database Systems in Practice at UL.',
-    href: '/teaching/',
-  },
-  {
     date: 'Aug 2026',
-    text: 'Joined Ifac as a Big Data Analyst, building a RAG assistant over finance documents.',
+    text: 'Started an applied AI engagement with Ifac: a retrieval-augmented assistant over finance documents.',
   },
   {
     date: 'Jul 2026',
@@ -213,7 +193,7 @@ export const news = [
   },
   {
     date: 'Jan 2024',
-    text: 'Started my PhD at the University of Limerick, funded by Research Ireland (CRT in AI).',
+    text: 'Began funded doctoral research at the University of Limerick (Research Ireland CRT-AI).',
   },
   {
     date: 'Aug 2022',

@@ -3,6 +3,7 @@ lang: "en"
 part: 9
 slug: "part-09"
 date: "2026-11-25"
+chapter: "agents"
 series: "From Research to Production"
 title: "Crash-safe AI agents: from checkpoints to idempotency"
 summary: "Imagine a customer asked for a 5 million toman refund, but your AI agent sent 10 million toman back to their account!"

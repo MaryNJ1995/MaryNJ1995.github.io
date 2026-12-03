@@ -3,6 +3,7 @@ lang: "fa"
 part: 11
 slug: "part-11"
 date: "2026-11-30"
+chapter: "agents"
 series: "از ریسرچ تا پروداکشن"
 title: "از Function Calling تا MCP: طراحی درست ابزار برای Agent"
 summary: "تیم مهندسی Vercel برای بهتر کردن AI Agent خودش، به‌جای اضافه کردن قابلیت جدید، ۸۰٪ ابزارهاش رو حذف کرد!"

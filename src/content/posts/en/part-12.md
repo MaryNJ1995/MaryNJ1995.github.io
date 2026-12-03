@@ -3,6 +3,7 @@ lang: "en"
 part: 12
 slug: "part-12"
 date: "2026-12-02"
+chapter: "agents"
 series: "From Research to Production"
 title: "Schema engineering: when JSON field order changes model accuracy"
 summary: "Swapping the order of two fields in a JSON output took a model's accuracy from 31% to 80%!"

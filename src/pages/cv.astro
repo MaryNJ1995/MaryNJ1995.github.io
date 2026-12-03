@@ -1,12 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { profile, skills } from '../data/profile';
+import { profile, expertise, toolkit } from '../data/profile';
 import { publications, underReview, ME } from '../data/publications';
-import { experience, education, awards, teaching } from '../data/career';
+import { experience, education, awards, teaching, teachingIntro, mentoring } from '../data/career';
+
+const achievements = [
+  'Led the technical team behind Danabot, a conversational AI platform for banking and healthcare clients, for two and a half years.',
+  'Designed a multi-agent medical question-answering assistant in LangGraph that improved reasoning performance by 18%.',
+  'Delivered retrieval-augmented assistants for banking clients, and today a finance-document assistant for Ifac.',
+  'Lead author of PEFT Unlocked, Artificial Intelligence Review (Springer, Q1, 2026).',
+  'First place of 30 teams at PAN @ CLEF 2024, and best approach at PAN @ CLEF 2022.',
+  'Funded doctoral researcher, Research Ireland Centre for Research Training in AI.',
+];
+const courseList = teaching.map((c) => `${c.code} ${c.title}`).join(', ');
 ---
 
-<Base title="CV" description="Curriculum vitae of Maryam Najafi, AI researcher and applied scientist.">
+<Base title="CV" description="Curriculum vitae of Maryam Najafi, senior AI researcher and technical lead: LLM agents, enterprise RAG and continual learning.">
   <div class="container cv-wrap">
     <div class="cv-bar no-print">
       <span class="eyebrow">Curriculum vitae</span>
@@ -17,34 +27,65 @@ import { experience, education, awards, teaching } from '../data/career';
       <header class="cv-head">
         <div>
           <h1>{profile.name}</h1>
-          <p class="cv-role">AI Researcher · LLMs, continual learning, RAG and multi-agent systems</p>
+          <p class="cv-role">{profile.role}</p>
+          <p class="cv-focus">LLM agents · Enterprise RAG · Continual learning for LLMs</p>
         </div>
         <ul class="cv-contact">
           <li>{profile.location}</li>
-          {profile.email && <li>{profile.email}</li>}
-          <li>linkedin.com/in/maryaminj</li>
-          <li>github.com/MaryNJ1995</li>
-          <li>marynj1995.github.io</li>
+          {profile.email && <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>}
+          <li><a href={profile.links.linkedin}>linkedin.com/in/maryaminj</a></li>
+          <li><a href="https://marynj1995.github.io">marynj1995.github.io</a></li>
+          <li><a href={profile.links.scholar}>Google Scholar</a></li>
         </ul>
       </header>
 
       <section>
         <h2>Profile</h2>
-        <p>{profile.intro[0]}</p>
-        <p>{profile.intro[1]}</p>
+        <p class="lead">
+          Senior AI researcher and technical lead with more than eight years in NLP and language models. I led the technical team behind Danabot, a conversational AI platform for banking and healthcare clients, turning client needs into LLM programmes and mentoring the engineers who delivered them. I combine hands-on depth in agentic and retrieval-augmented systems with research leadership, including a lead-author Q1 journal review and two first places at PAN @ CLEF, and I hold every system to the same standard: equal budgets, tuned baselines and clear release criteria.
+        </p>
       </section>
 
       <section>
-        <h2>Experience</h2>
+        <h2>Key achievements</h2>
+        <ul class="ach">
+          {achievements.map((a) => <li>{a}</li>)}
+        </ul>
+      </section>
+
+      <section>
+        <h2>Areas of expertise</h2>
+        <div class="exp-grid">
+          {
+            expertise.map((e) => (
+              <div>
+                <strong>{e.title}</strong>
+                <span>{e.text}</span>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section>
+        <h2>Professional experience</h2>
         {
           experience.map((j) => (
             <div class="entry">
               <div class="e-row">
-                <strong>{j.org}</strong>
+                <strong class="org">{j.org}</strong>
                 <span>{j.period}</span>
               </div>
               <div class="e-sub">
-                {j.roles.map((r) => `${r.title} (${r.period})`).join(' · ')} · {j.place}
+                {j.orgNote ? `${j.orgNote} · ` : ''}
+                {j.place}
+              </div>
+              <div class="e-roles">
+                {j.roles.map((r) => (
+                  <span>
+                    <b>{r.title}</b> · {r.period}
+                  </span>
+                ))}
               </div>
               <ul>
                 {j.points.map((p) => (
@@ -88,40 +129,41 @@ import { experience, education, awards, teaching } from '../data/career';
                     {i < p.authors.length - 1 ? ', ' : ''}
                   </>
                 ))}
-                . ({p.year}). {p.title}. <em>{p.venue}</em>.{p.award && <> <b class="aw">{p.award}.</b></>}
+                . {p.year}. {p.title}. <em>{p.venue}</em>.{p.award && <> <b class="aw">{p.award}.</b></>}
               </li>
             ))
           }
         </ol>
         {
           underReview.length > 0 && (
-            <>
-              <h3>Under review</h3>
-              <ul>
-                {underReview.map((p) => (
-                  <li>
-                    {p.authors.map((a, i) => (
-                      <>
-                        {a === ME ? <strong>{a}</strong> : a}
-                        {i < p.authors.length - 1 ? ', ' : ''}
-                      </>
-                    ))}
-                    . {p.title}. <em>{p.venue}</em>.
-                  </li>
-                ))}
-              </ul>
-            </>
+            <p class="under">
+              <b>Under review.</b>{' '}
+              {underReview.map((p) => (
+                <>
+                  {p.authors.map((a, i) => (
+                    <>
+                      {a === ME ? <strong>{a}</strong> : a}
+                      {i < p.authors.length - 1 ? ', ' : ''}
+                    </>
+                  ))}
+                  . {p.title}. <em>{p.venue}</em>.
+                </>
+              ))}
+            </p>
           )
         }
       </section>
 
       <section>
-        <h2>Teaching</h2>
+        <h2>Teaching & mentoring</h2>
         <ul>
+          <li>
+            <strong>University of Limerick</strong>, since {teachingIntro.since}: machine learning and database systems for undergraduate and postgraduate students, in {teachingIntro.lead}’s modules ({courseList}).
+          </li>
           {
-            teaching.map((c) => (
+            mentoring.map((m) => (
               <li>
-                <strong>{c.code === 'UL' ? '' : `${c.code} `}{c.title}</strong>, University of Limerick ({c.level.toLowerCase()}), {c.term}: {c.role.toLowerCase()}.
+                <strong>{m.title}</strong> ({m.period}): {m.text}
               </li>
             ))
           }
@@ -141,23 +183,10 @@ import { experience, education, awards, teaching } from '../data/career';
         </ul>
       </section>
 
-      <section>
-        <h2>Skills</h2>
-        <dl class="skills">
-          {
-            skills.map((g) => (
-              <>
-                <dt>{g.group}</dt>
-                <dd>{g.items.join(', ')}</dd>
-              </>
-            ))
-          }
-        </dl>
-      </section>
-
-      <section>
-        <h2>Languages</h2>
-        <p>{profile.languages.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(' · ')}</p>
+      <section class="last">
+        <h2>Languages & toolkit</h2>
+        <p><strong>Languages:</strong> {profile.languages.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(' · ')}</p>
+        <p><strong>Toolkit:</strong> {toolkit}</p>
       </section>
     </article>
   </div>
@@ -165,7 +194,7 @@ import { experience, education, awards, teaching } from '../data/career';
 
 <style>
   .cv-wrap {
-    max-width: 900px;
+    max-width: 920px;
     padding-top: 40px;
     padding-bottom: 40px;
   }
@@ -181,30 +210,40 @@ import { experience, education, awards, teaching } from '../data/career';
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    padding: 52px 56px;
+    padding: 56px 60px;
     box-shadow: var(--shadow);
     font-size: 15px;
     line-height: 1.6;
+  }
+  .cv a {
+    color: inherit;
   }
   .cv-head {
     display: flex;
     justify-content: space-between;
     gap: 24px;
     flex-wrap: wrap;
-    padding-bottom: 22px;
-    border-bottom: 2px solid var(--aqua);
-    margin-bottom: 8px;
+    padding-bottom: 24px;
+    border-bottom: 3px solid var(--aqua);
+    margin-bottom: 6px;
   }
   .cv-head h1 {
     font-family: var(--font-serif);
     font-weight: 500;
-    font-size: 40px;
+    font-size: 44px;
     letter-spacing: -0.02em;
+    line-height: 1.05;
   }
   .cv-role {
+    color: var(--ink);
+    margin: 10px 0 2px;
+    font-weight: 600;
+    font-size: 17px;
+  }
+  .cv-focus {
     color: var(--accent);
-    margin: 6px 0 0;
-    font-weight: 550;
+    margin: 0;
+    font-size: 14.5px;
   }
   .cv-contact {
     list-style: none;
@@ -213,9 +252,10 @@ import { experience, education, awards, teaching } from '../data/career';
     text-align: right;
     color: var(--muted);
     font-size: 13.5px;
+    line-height: 1.75;
   }
   .cv section {
-    padding-top: 20px;
+    padding-top: 22px;
   }
   .cv h2 {
     font-family: var(--font-mono);
@@ -228,18 +268,41 @@ import { experience, education, awards, teaching } from '../data/career';
     padding-bottom: 6px;
     border-bottom: 1px solid var(--line);
   }
-  .cv h3 {
+  .lead {
+    font-size: 15.5px;
+    color: var(--ink);
+  }
+  .ach {
+    columns: 2;
+    column-gap: 32px;
+  }
+  .ach li {
+    break-inside: avoid;
+  }
+  .exp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 32px;
+  }
+  .exp-grid div {
+    display: flex;
+    flex-direction: column;
     font-size: 14px;
-    margin: 14px 0 6px;
+  }
+  .exp-grid span {
+    color: var(--muted);
   }
   .entry {
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
   .e-row {
     display: flex;
     justify-content: space-between;
     gap: 12px;
     flex-wrap: wrap;
+  }
+  .org {
+    font-size: 16px;
   }
   .e-row span {
     color: var(--muted);
@@ -249,7 +312,17 @@ import { experience, education, awards, teaching } from '../data/career';
   .e-sub {
     color: var(--muted);
     font-size: 14px;
-    margin-bottom: 4px;
+  }
+  .e-roles {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+    margin: 4px 0 2px;
+    color: var(--muted);
+  }
+  .e-roles b {
+    color: var(--accent);
+    font-weight: 600;
   }
   .cv ul,
   .cv ol {
@@ -262,30 +335,27 @@ import { experience, education, awards, teaching } from '../data/career';
   .pubs li {
     margin-bottom: 8px;
   }
+  .under {
+    margin-top: 10px;
+    font-size: 14.5px;
+  }
   .aw {
     color: var(--gold-ink);
   }
-  .skills {
-    display: grid;
-    grid-template-columns: 180px 1fr;
-    gap: 6px 16px;
-    margin: 0;
+  .last p {
+    margin: 0 0 6px;
   }
-  .skills dt {
-    font-weight: 600;
-  }
-  .skills dd {
-    margin: 0;
-    color: var(--ink-2);
-  }
-  @media (max-width: 640px) {
+  @media (max-width: 680px) {
     .cv {
       padding: 28px 22px;
     }
     .cv-contact {
       text-align: left;
     }
-    .skills {
+    .ach {
+      columns: 1;
+    }
+    .exp-grid {
       grid-template-columns: 1fr;
     }
   }
@@ -298,16 +368,17 @@ import { experience, education, awards, teaching } from '../data/career';
       border: 0;
       box-shadow: none;
       padding: 0;
-      font-size: 10.5pt;
+      font-size: 10pt;
     }
     .cv-head {
-      border-bottom-color: #176b70;
+      border-bottom-color: #85ced1;
     }
     .cv h2 {
       color: #176b70;
     }
     .entry,
-    .pubs li {
+    .pubs li,
+    .exp-grid div {
       break-inside: avoid;
     }
   }

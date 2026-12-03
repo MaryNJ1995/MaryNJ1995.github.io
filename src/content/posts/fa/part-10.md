@@ -3,6 +3,7 @@ lang: "fa"
 part: 10
 slug: "part-10"
 date: "2026-11-28"
+chapter: "agents"
 series: "از ریسرچ تا پروداکشن"
 title: "اصلاً چند Agent لازم داریم؟ از Automation تا Multi-Agent"
 summary: "چهار AI Agent طراحی کردید. یکی اشتباه می‌کنه و سه Agent دیگه همون اشتباه رو تأیید می‌کنن."

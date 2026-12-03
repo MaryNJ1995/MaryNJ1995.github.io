@@ -1,0 +1,323 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { pairs, formatDate, faDigits, readingMinutes, SERIES, CHAPTERS, type Pair } from '../../lib/posts';
+import { profile } from '../../data/profile';
+
+export function getStaticPaths() {
+  return pairs().map((p) => ({ params: { slug: p.slug }, props: { pair: p } }));
+}
+
+const { pair } = Astro.props as { pair: Pair };
+const all = pairs();
+const idx = all.findIndex((p) => p.slug === pair.slug);
+const prev = idx > 0 ? all[idx - 1] : undefined;
+const next = idx < all.length - 1 ? all[idx + 1] : undefined;
+const chapter = CHAPTERS.find((c) => c.key === pair.chapter);
+const fa = pair.fa;
+const en = pair.en;
+const FaContent = fa.Content;
+const EnContent = en?.Content;
+const title = en ? `${fa.meta.title} | ${en.meta.title}` : fa.meta.title;
+const description = en?.meta.summary ?? fa.meta.summary;
+---
+
+<Base title={`${title} · Part ${pair.part}`} description={description} ogType="article">
+  <article class="article" data-lang="fa">
+    <header class="a-head">
+      <div class="container narrow">
+        <a class="back" href="/writing/">← All parts · <span lang="fa" class="fa">همه‌ی قسمت‌ها</span></a>
+        <div class="series">
+          <span class="s-name">{SERIES.en.name} · <span lang="fa" class="fa">{SERIES.fa.name}</span></span>
+          <span class="s-part">Part {pair.part} · <span lang="fa" class="fa">قسمت {faDigits(pair.part)}</span></span>
+          {chapter && <span class="s-ch l-fa fa" lang="fa" dir="rtl">{chapter.fa.name}</span>}
+          {chapter && <span class="s-ch l-en">{chapter.en.name}</span>}
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="container narrow">
+          <div class="tabs" role="tablist" aria-label="Language · زبان">
+            <button role="tab" id="tab-fa" aria-controls="panel-fa" aria-selected="true" data-lang="fa" lang="fa" class="fa">فارسی</button>
+            {en && <button role="tab" id="tab-en" aria-controls="panel-en" aria-selected="false" data-lang="en">English</button>}
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container narrow">
+      <section class="panel" id="panel-fa" role="tabpanel" aria-labelledby="tab-fa" lang="fa" dir="rtl">
+        <h1 class="a-title">{fa.meta.title}</h1>
+        <div class="a-meta">
+          <span><Icon name="calendar" /> {formatDate(fa.meta.date, 'fa')}</span>
+          <span>{faDigits(readingMinutes(fa))} دقیقه مطالعه</span>
+          <span>نوشته‌ی {profile.nameFa}</span>
+        </div>
+        <p class="note">این متن اول در لینکدین منتشر شده. جزئیات و منابعی که اونجا در کامنت‌ها اومده بود، اینجا پایین همین صفحه است.</p>
+        <div class="prose" dir="rtl"><FaContent /></div>
+        {fa.meta.tags?.length > 0 && <div class="a-tags tags">{fa.meta.tags.map((t) => <span class="chip"><bdi>#{t}</bdi></span>)}</div>}
+      </section>
+
+      {
+        en && EnContent && (
+          <section class="panel" id="panel-en" role="tabpanel" aria-labelledby="tab-en" lang="en" dir="ltr">
+            <h1 class="a-title">{en.meta.title}</h1>
+            <div class="a-meta">
+              <span>
+                <Icon name="calendar" /> {formatDate(en.meta.date, 'en')}
+              </span>
+              <span>{readingMinutes(en)} min read</span>
+              <span>By {profile.name}</span>
+            </div>
+            <p class="note">Translated from the original Persian post on LinkedIn. Where the text mentions comments, see the Details and Sources sections below.</p>
+            <div class="prose">
+              <EnContent />
+            </div>
+            {en.meta.tags?.length > 0 && (
+              <div class="a-tags tags">
+                {en.meta.tags.map((t) => (
+                  <span class="chip">#{t}</span>
+                ))}
+              </div>
+            )}
+          </section>
+        )
+      }
+
+      <nav class="pn" aria-label="More parts">
+        {
+          prev ? (
+            <a class="card hover pn-item" href={`/writing/${prev.slug}/`}>
+              <span class="pn-lbl">
+                <span class="l-en">← Previous</span>
+                <span class="l-fa fa" lang="fa">قسمت قبل</span>
+              </span>
+              <span class="pn-title l-fa fa" lang="fa" dir="rtl">{prev.fa.meta.title}</span>
+              <span class="pn-title l-en">{prev.en?.meta.title ?? prev.fa.meta.title}</span>
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          next ? (
+            <a class="card hover pn-item end" href={`/writing/${next.slug}/`}>
+              <span class="pn-lbl">
+                <span class="l-en">Next →</span>
+                <span class="l-fa fa" lang="fa">قسمت بعد</span>
+              </span>
+              <span class="pn-title l-fa fa" lang="fa" dir="rtl">{next.fa.meta.title}</span>
+              <span class="pn-title l-en">{next.en?.meta.title ?? next.fa.meta.title}</span>
+            </a>
+          ) : (
+            <span />
+          )
+        }
+      </nav>
+
+      <div class="cta card">
+        <p class="l-fa fa" lang="fa" dir="rtl">قسمت‌های تازه اول در لینکدین منتشر می‌شن. اگه سوال یا تجربه‌ای دارید، زیر پست همون قسمت بنویسید.</p>
+        <p class="l-en">New parts appear first on LinkedIn, in Persian. Questions and production stories are welcome in the comments there.</p>
+        <a class="btn primary" href={profile.links.linkedin} target="_blank" rel="noopener">
+          <Icon name="linkedin" /> <span class="l-en">Follow on LinkedIn</span><span class="l-fa fa" lang="fa">دنبال کردن در لینکدین</span>
+        </a>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.article');
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.tabs [role="tab"]');
+  const available = Array.from(tabs).map((t) => t.dataset.lang);
+  const apply = (lang: string, push = false) => {
+    if (!root || !available.includes(lang)) return;
+    root.dataset.lang = lang;
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.lang === lang)));
+    try {
+      localStorage.setItem('writing-lang', lang);
+    } catch {}
+    if (push) history.replaceState(null, '', `#${lang}`);
+  };
+  tabs.forEach((t) =>
+    t.addEventListener('click', () => {
+      apply(t.dataset.lang!, true);
+      window.scrollTo({ top: Math.min(window.scrollY, (document.querySelector('.tabbar') as HTMLElement).offsetTop), behavior: 'auto' });
+    })
+  );
+  const hash = location.hash.replace('#', '');
+  let saved: string | null = null;
+  try {
+    saved = localStorage.getItem('writing-lang');
+  } catch {}
+  apply(hash === 'en' || hash === 'fa' ? hash : saved ?? 'fa');
+</script>
+
+<style>
+  .article[data-lang='fa'] #panel-en,
+  .article[data-lang='en'] #panel-fa,
+  .article[data-lang='fa'] .l-en,
+  .article[data-lang='en'] .l-fa {
+    display: none !important;
+  }
+  .a-head {
+    padding: 52px 0 0;
+    margin-bottom: 36px;
+    background: radial-gradient(80% 120% at 50% 0%, var(--aqua-soft), transparent 70%);
+  }
+  .back {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .back:hover {
+    color: var(--accent);
+  }
+  .series {
+    display: flex;
+    gap: 8px 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 22px 0 22px;
+    font-size: 14px;
+  }
+  .s-name {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .s-part,
+  .s-ch {
+    padding: 2px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line-2);
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .s-ch {
+    border-color: var(--aqua-line);
+    background: var(--aqua-soft);
+    color: var(--ink);
+  }
+  .tabbar {
+    position: sticky;
+    top: 66px;
+    z-index: 20;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .tabs {
+    display: flex;
+    gap: 4px;
+  }
+  .tabs button {
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 18px 11px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .tabs button.fa {
+    font-family: var(--font-fa);
+  }
+  .tabs button[aria-selected='true'] {
+    color: var(--ink);
+    border-bottom-color: var(--aqua);
+  }
+  .tabs button:hover {
+    color: var(--ink);
+  }
+  .panel {
+    padding-top: 8px;
+  }
+  .panel[lang='fa'] {
+    font-family: var(--font-fa);
+  }
+  .a-title {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: clamp(30px, 4.4vw, 44px);
+    letter-spacing: -0.02em;
+    line-height: 1.18;
+  }
+  .panel[lang='fa'] .a-title {
+    font-family: var(--font-fa);
+    font-weight: 800;
+    letter-spacing: 0;
+    line-height: 1.6;
+  }
+  .a-meta {
+    display: flex;
+    gap: 8px 20px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+  .a-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .a-meta :global(svg) {
+    width: 15px;
+    height: 15px;
+  }
+  .note {
+    margin: 14px 0 34px;
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13.5px;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .a-tags {
+    margin: 36px 0 0;
+  }
+  .pn {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 44px 0 20px;
+  }
+  .pn-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 20px;
+  }
+  .pn-item.end {
+    text-align: end;
+  }
+  .pn-lbl {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .pn-title {
+    font-weight: 600;
+    line-height: 1.55;
+  }
+  .cta {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin: 8px 0 20px;
+    background: var(--bg-2);
+  }
+  .cta p {
+    margin: 0;
+    color: var(--ink-2);
+    max-width: 460px;
+  }
+  @media (max-width: 640px) {
+    .pn {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

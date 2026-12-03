@@ -1,242 +1,28 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import Icon from '../../../components/Icon.astro';
-import { postsByLang, findPost, formatDate, faDigits, readingMinutes, SERIES, type Post } from '../../../lib/posts';
-import { profile } from '../../../data/profile';
+// Old per-language URLs (/writing/fa/part-06/, /writing/en/part-06/) now open the
+// bilingual page with the matching tab selected.
+import { pairs } from '../../../lib/posts';
 
 export function getStaticPaths() {
-  return (['fa', 'en'] as const).flatMap((lang) =>
-    postsByLang(lang).map((p) => ({ params: { lang, slug: p.meta.slug }, props: { post: p } }))
+  return pairs().flatMap((p) =>
+    (['fa', 'en'] as const).map((lang) => ({ params: { lang, slug: p.slug }, props: { slug: p.slug, lang } }))
   );
 }
-
-const { post } = Astro.props as { post: Post };
-const { lang, part, slug, date, title, summary, tags } = post.meta;
-const fa = lang === 'fa';
-const other = findPost(fa ? 'en' : 'fa', slug);
-const list = postsByLang(lang).slice().sort((a, b) => a.meta.part - b.meta.part);
-const idx = list.findIndex((p) => p.meta.slug === slug);
-const prev = idx > 0 ? list[idx - 1] : undefined;
-const next = idx < list.length - 1 ? list[idx + 1] : undefined;
-const Content = post.Content;
-const mins = readingMinutes(post);
-const series = fa ? SERIES.fa.name : SERIES.en.name;
-const partLabel = fa ? `قسمت ${faDigits(part)}` : `Part ${part}`;
-const alternate = [{ lang, href: `/writing/${lang}/${slug}/` }, ...(other ? [{ lang: other.meta.lang, href: `/writing/${other.meta.lang}/${slug}/` }] : [])];
+const { slug, lang } = Astro.props as { slug: string; lang: 'fa' | 'en' };
+const target = `/writing/${slug}/#${lang}`;
+const canonical = new URL(`/writing/${slug}/`, Astro.site);
 ---
 
-<Base title={`${title} · ${partLabel}`} description={summary} lang={lang} dir={fa ? 'rtl' : 'ltr'} ogType="article" alternate={alternate}>
-  <article class="article" lang={lang} dir={fa ? 'rtl' : 'ltr'}>
-    <header class="a-head">
-      <div class="container narrow">
-        <a class="back" href={`/writing/${fa ? '' : '#en'}`}>{fa ? '→ همه‌ی قسمت‌ها' : '← All parts'}</a>
-        <div class="series">
-          <span class="s-name">{series}</span>
-          <span class="s-part">{partLabel}</span>
-        </div>
-        <h1 class="a-title">{title}</h1>
-        <div class="a-meta">
-          <span><Icon name="calendar" /> {formatDate(date, lang)}</span>
-          <span>{fa ? `${faDigits(mins)} دقیقه مطالعه` : `${mins} min read`}</span>
-          <span>{fa ? `نوشته‌ی ${profile.nameFa}` : `By ${profile.name}`}</span>
-          {
-            other && (
-              <a class="switch" href={`/writing/${other.meta.lang}/${slug}/`} lang={other.meta.lang}>
-                <Icon name="globe" /> {fa ? 'Read in English' : 'نسخه‌ی فارسی'}
-              </a>
-            )
-          }
-        </div>
-        <p class="note">
-          {fa
-            ? 'این متن اول در لینکدین منتشر شده. جزئیات و منابعی که اونجا در کامنت‌ها اومده بود، اینجا پایین همین صفحه است.'
-            : 'Translated from the original Persian post on LinkedIn. Where the text mentions comments, see the Details and Sources sections below.'}
-        </p>
-      </div>
-    </header>
-
-    <div class="container narrow">
-      <div class="prose" dir={fa ? 'rtl' : 'ltr'}>
-        <Content />
-      </div>
-
-      {
-        tags?.length > 0 && (
-          <div class="a-tags tags">
-            {tags.map((t) => (
-              <span class="chip"><bdi>#{t}</bdi></span>
-            ))}
-          </div>
-        )
-      }
-
-      <nav class="pn" aria-label={fa ? 'قسمت‌های دیگر' : 'More parts'}>
-        {
-          prev ? (
-            <a class="card hover pn-item" href={`/writing/${lang}/${prev.meta.slug}/`}>
-              <span class="pn-lbl">{fa ? 'قسمت قبل' : 'Previous'}</span>
-              <span class="pn-title">{prev.meta.title}</span>
-            </a>
-          ) : (
-            <span />
-          )
-        }
-        {
-          next ? (
-            <a class="card hover pn-item end" href={`/writing/${lang}/${next.meta.slug}/`}>
-              <span class="pn-lbl">{fa ? 'قسمت بعد' : 'Next'}</span>
-              <span class="pn-title">{next.meta.title}</span>
-            </a>
-          ) : (
-            <span />
-          )
-        }
-      </nav>
-
-      <div class="cta card">
-        <p>
-          {fa
-            ? 'قسمت‌های تازه اول در لینکدین منتشر می‌شن. اگه سوال یا تجربه‌ای دارید، زیر پست همون قسمت بنویسید.'
-            : 'New parts appear first on LinkedIn, in Persian. Questions and production stories are welcome in the comments there.'}
-        </p>
-        <a class="btn primary" href={profile.links.linkedin} target="_blank" rel="noopener">
-          <Icon name="linkedin" /> {fa ? 'دنبال کردن در لینکدین' : 'Follow on LinkedIn'}
-        </a>
-      </div>
-    </div>
-  </article>
-</Base>
-
-<style>
-  .article[lang='fa'] {
-    font-family: var(--font-fa);
-  }
-  .a-head {
-    padding: 56px 0 28px;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 40px;
-    background: radial-gradient(80% 120% at 50% 0%, var(--accent-soft), transparent 70%);
-  }
-  .back {
-    font-size: 14px;
-    color: var(--muted);
-  }
-  .back:hover {
-    color: var(--accent);
-  }
-  .series {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    flex-wrap: wrap;
-    margin: 26px 0 14px;
-    font-size: 14px;
-  }
-  .s-name {
-    color: var(--accent);
-    font-weight: 600;
-  }
-  .s-part {
-    padding: 2px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--line-2);
-    color: var(--muted);
-  }
-  .a-title {
-    font-family: var(--font-serif);
-    font-weight: 500;
-    font-size: clamp(30px, 4.4vw, 46px);
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-  }
-  .article[lang='fa'] .a-title {
-    font-family: var(--font-fa);
-    font-weight: 800;
-    letter-spacing: 0;
-    line-height: 1.55;
-  }
-  .a-meta {
-    display: flex;
-    gap: 8px 20px;
-    flex-wrap: wrap;
-    align-items: center;
-    margin-top: 18px;
-    color: var(--muted);
-    font-size: 14.5px;
-  }
-  .a-meta span,
-  .a-meta a {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .a-meta :global(svg) {
-    width: 15px;
-    height: 15px;
-  }
-  .switch {
-    color: var(--accent);
-    font-weight: 600;
-    padding: 4px 12px;
-    border-radius: 999px;
-    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-    background: var(--accent-soft);
-  }
-  .switch[lang='en'] {
-    font-family: var(--font-sans);
-  }
-  .switch[lang='fa'] {
-    font-family: var(--font-fa);
-  }
-  .note {
-    margin: 14px 0 0;
-    font-size: 13.5px;
-    color: var(--muted);
-    font-style: italic;
-  }
-  .a-tags {
-    margin: 36px 0 0;
-  }
-  .pn {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin: 44px 0 20px;
-  }
-  .pn-item {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 18px 20px;
-  }
-  .pn-item.end {
-    text-align: end;
-  }
-  .pn-lbl {
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .pn-title {
-    font-weight: 600;
-    line-height: 1.5;
-  }
-  .cta {
-    display: flex;
-    gap: 20px;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    margin: 8px 0 20px;
-    background: var(--bg-2);
-  }
-  .cta p {
-    margin: 0;
-    color: var(--ink-2);
-    max-width: 460px;
-  }
-  @media (max-width: 640px) {
-    .pn {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting…</title>
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+  </head>
+  <body>
+    <p><a href={target}>Continue to the article</a></p>
+  </body>
+</html>

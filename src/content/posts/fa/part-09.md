@@ -3,6 +3,7 @@ lang: "fa"
 part: 9
 slug: "part-09"
 date: "2026-11-25"
+chapter: "agents"
 series: "از ریسرچ تا پروداکشن"
 title: "Agent مقاوم در برابر Crash: از Checkpoint تا Idempotency"
 summary: "تصور کنید مشتری درخواست بازگشت ۵ میلیون تومان داده، اما AI Agent شما ۱۰ میلیون تومان به حسابش برگردونده!"

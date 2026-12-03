@@ -1,6 +1,6 @@
 # marynj1995.github.io
 
-Personal academic website of **Maryam Najafi**: research, publications, experience, projects, teaching, CV, and the bilingual (Persian / English) series **From Research to Production · از ریسرچ تا پروداکشن**.
+Personal website of **Maryam Najafi**, senior AI researcher and technical lead: research, publications, experience, teaching, CV, a contact form, and the bilingual (Persian / English) series **From Research to Production · از ریسرچ تا پروداکشن**.
 
 Live at **https://marynj1995.github.io**. Built with [Astro](https://astro.build). The source lives on `main`; the built site is published to the `gh-pages` branch, which GitHub Pages serves.
 
@@ -8,18 +8,17 @@ Design: editorial layout, Fraunces / Inter / JetBrains Mono / Vazirmatn, light a
 
 ## Edit content
 
-Everything on the main pages comes from four data files:
+Everything on the main pages comes from three data files:
 
 | File | What it holds |
 |---|---|
-| `src/data/profile.ts` | name, links, tagline, intro, research themes, skills, languages, **email** (empty = hidden) |
+| `src/data/profile.ts` | name, headline, links, intro, stats, research themes, expertise, toolkit, languages, **email** (empty = hidden; the contact form also sends here) |
 | `src/data/publications.ts` | papers, links, BibTeX, under-review work |
-| `src/data/career.ts` | experience, education, teaching, mentoring, awards, news |
-| `src/data/projects.ts` | project cards |
+| `src/data/career.ts` | experience, education, teaching (Dr. Nikolov's modules), mentoring, awards, news |
 
 ## Add a post
 
-Each part of the series has two files with the same slug:
+Each part of the series is one page, `/writing/part-NN/`, with a Persian tab and an English tab. Parts are grouped into chapters (`foundations`, `rag`, `agents`, defined in `src/lib/posts.ts`). Each part has two files with the same slug:
 
 ```
 src/content/posts/fa/part-13.md   ← Persian original
@@ -33,6 +32,7 @@ Frontmatter (same keys in both files):
 lang: "fa"            # or "en"
 part: 13
 slug: "part-13"
+chapter: "agents"
 date: "2026-12-05"
 series: "از ریسرچ تا پروداکشن"   # or "From Research to Production"
 title: "…"
@@ -42,6 +42,10 @@ tags: ["RAG", "LLM"]
 ```
 
 Single line breaks are kept, so LinkedIn text can be pasted as is. Put the pinned-comment details under `## 💬 جزئیات و مثال‌ها` / `## 💬 Details and examples` and the sources under `## 📎 منابع` / `## 📎 Sources`.
+
+## Contact form
+
+The form in the Contact section posts to [FormSubmit](https://formsubmit.co/documentation), which emails each message (with an optional attachment of up to 10 MB in total) to the address in `profile.email`. The first message sent through the form triggers a one-time activation email from FormSubmit; click "Activate Form" in it once, and every later message arrives normally. Check the spam folder if the activation email does not appear.
 
 ## Run locally
 

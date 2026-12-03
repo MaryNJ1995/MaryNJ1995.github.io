@@ -4,27 +4,28 @@
 export const profile = {
   name: 'Maryam Najafi',
   nameFa: 'مریم نجفی',
-  role: 'AI Researcher & Applied Scientist',
-  focus: ['Large language models', 'Continual learning', 'RAG & multi-agent systems'],
+  role: 'Senior AI Researcher & Technical Lead',
+  headline: 'Senior AI Researcher · Technical Lead · AI Consultant',
+  focus: ['LLM agents', 'enterprise RAG systems', 'continual learning for LLMs'],
   location: 'Limerick, Ireland',
   affiliation: 'University of Limerick',
-  // Leave empty to hide the email button. Fill in to show it on the home and contact sections.
+  // Leave empty to hide the email button everywhere. The contact form sends to this address too.
   email: 'najafi.maryam@ul.ie',
   links: {
     scholar: 'https://scholar.google.com/citations?user=puRlOcwAAAAJ&hl=en',
-    github: 'https://github.com/MaryNJ1995',
     linkedin: 'https://www.linkedin.com/in/maryaminj',
+    github: 'https://github.com/MaryNJ1995',
     acl: 'https://aclanthology.org/people/maryam-najafi/',
-    team: 'https://github.com/marsanteam',
   },
   tagline:
-    'I build language AI that holds up in production, and I research how large language models can learn new tasks without forgetting what they already know.',
+    'I lead the design of LLM agents and retrieval systems that hold up in production, and I research how language models can keep learning without forgetting what they know.',
   intro: [
-    'I am a funded PhD researcher at the University of Limerick, in the Research Ireland Centre for Research Training in Artificial Intelligence. My research is on continual learning for LLMs with LoRA adapters: predicting when a new task will interfere with what a model already knows, so the right protection can be chosen for each task.',
-    'Before my PhD I spent four and a half years at Part AI Research Center in Tehran building LLM systems for banking and healthcare clients, and led the Danabot conversational AI team for two and a half years. Today I also build RAG systems on financial data at Ifac and teach database systems at UL.',
+    'I am a senior AI researcher and technical lead with more than eight years in NLP and language models, across research labs, enterprise products and university teaching.',
+    'At Part AI Research Center I led the technical team behind Danabot, a conversational AI platform for banking and healthcare clients, for two and a half years: I turned client needs into scoped LLM programmes, set the research and engineering plan, and mentored the engineers who delivered multi-agent assistants, retrieval-augmented chatbots and bilingual language services.',
+    'Today I combine funded doctoral research at the University of Limerick, on how LLMs keep learning without forgetting, with applied AI work for industry on finance data, and I teach machine learning and database systems at UL.',
   ],
   principle:
-    'I care about fair evaluation: equal budgets, tuned baselines and clear metrics. In my own experiments, several published methods did not beat a well-tuned baseline, and that shapes how I design and report every study.',
+    'I care about fair evaluation: equal budgets, tuned baselines and clear metrics. In my own experiments, several published methods did not beat a well-tuned baseline, and that shapes how I design, review and report every study.',
   languages: [
     { name: 'English', level: 'Fluent' },
     { name: 'Persian', level: 'Native' },
@@ -33,13 +34,19 @@ export const profile = {
 };
 
 export const stats = [
-  { value: '6+', label: 'years building NLP and LLM systems' },
-  { value: '8', label: 'peer-reviewed papers' },
-  { value: '2×', label: 'first place at PAN@CLEF' },
-  { value: 'Q1', label: 'lead-author review in AI Review' },
+  { value: '8+', label: 'years in AI research and engineering' },
+  { value: '2.5', label: 'years leading an LLM product team' },
+  { value: '8', label: 'peer-reviewed papers, incl. a Q1 journal' },
+  { value: '2×', label: 'first place at PAN @ CLEF' },
 ];
 
 export const researchThemes = [
+  {
+    key: 'agents',
+    title: 'Agentic AI & enterprise retrieval',
+    text: 'Multi-agent workflows in LangGraph, retrieval grounded in an organisation’s own documents, and the evaluation that decides whether an assistant is ready for real users: accuracy, grounding, refusal and cost.',
+    tags: ['LLM agents', 'Multi-agent', 'RAG', 'Evaluation'],
+  },
   {
     key: 'continual',
     title: 'Continual learning for LLMs',
@@ -48,15 +55,9 @@ export const researchThemes = [
   },
   {
     key: 'peft',
-    title: 'Parameter-efficient fine-tuning',
+    title: 'Efficient adaptation of LLMs',
     text: 'The mathematics behind LoRA and its variants, and when each one is worth its cost. Lead author of the PEFT Unlocked review in Artificial Intelligence Review, and developing HEAD-LoRA, a new LoRA variant.',
     tags: ['PEFT', 'LoRA variants', 'Efficient adaptation'],
-  },
-  {
-    key: 'agents',
-    title: 'LLM agents & retrieval systems',
-    text: 'Multi-agent workflows in LangGraph, retrieval grounded in real documents with hybrid search and re-rankers, and testing answers for accuracy and grounding before anything reaches users.',
-    tags: ['RAG', 'LangGraph', 'Multi-agent', 'Evaluation'],
   },
   {
     key: 'trust',
@@ -66,21 +67,33 @@ export const researchThemes = [
   },
 ];
 
-export const skills = [
+// Senior-level areas of expertise (used on the Experience page and the CV).
+export const expertise = [
   {
-    group: 'LLMs & generative AI',
-    items: ['RAG', 'AI agents & multi-agent systems', 'LangGraph', 'LangChain', 'PEFT / LoRA', 'Instruction tuning', 'RLHF / RLAIF', 'LLM evaluation', 'vLLM', 'Prompt engineering (CoT, ToT)'],
+    title: 'Agentic AI & LLM systems',
+    text: 'Multi-agent architectures, tool use and structured outputs, retrieval-augmented generation over enterprise documents, guardrails and human hand-off.',
   },
   {
-    group: 'NLP',
-    items: ['Transformers (BERT, T5, SBERT)', 'Embeddings & semantic search', 'Vector stores, retrievers, re-rankers', 'Question answering', 'NER', 'Dialogue state tracking', 'NLU / NLG', 'Multilingual & Persian NLP'],
+    title: 'Technical leadership',
+    text: 'Leading research and engineering teams, turning client and product needs into scoped AI programmes, code review, planning and mentoring.',
   },
   {
-    group: 'Machine learning',
-    items: ['PyTorch', 'Hugging Face', 'TensorFlow / Keras', 'scikit-learn', 'Reinforcement learning (PPO)', 'Optuna', 'Experimental design & benchmarking'],
+    title: 'AI strategy & advisory',
+    text: 'Build-or-adapt decisions, model and vendor choice, cost and latency trade-offs, and evaluation plans that decide when a system is ready for release.',
   },
   {
-    group: 'Engineering & data',
-    items: ['Python', 'SQL', 'Docker', 'Git', 'MLflow', 'Flask / FastAPI', 'Linux & GPU training', 'GDPR & FAIR data practice'],
+    title: 'Research & evaluation',
+    text: 'Continual learning and parameter-efficient fine-tuning, fair baselines and budgets, reproducible experiments, peer-reviewed publication.',
+  },
+  {
+    title: 'Responsible & regulated data',
+    text: 'Confidential banking, healthcare and finance data under GDPR, FAIR documentation, privacy-aware pipelines and source-grounded answers.',
+  },
+  {
+    title: 'Teaching & knowledge sharing',
+    text: 'University teaching in machine learning and databases, and a public series on running LLM systems in production.',
   },
 ];
+
+export const toolkit =
+  'LangGraph, LangChain, RAG, PEFT / LoRA, RLHF, vLLM, PyTorch, Hugging Face, Python, SQL, Docker, MLflow';

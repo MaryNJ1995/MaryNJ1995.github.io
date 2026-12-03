@@ -5,6 +5,7 @@ export type PostMeta = {
   lang: 'fa' | 'en';
   part: number;
   slug: string;
+  chapter?: string;
   date: string;
   series: string;
   title: string;
@@ -51,3 +52,36 @@ export const readingMinutes = (post: Post) => {
   const words = post.rawContent().split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / (post.meta.lang === 'fa' ? 170 : 220)));
 };
+
+export const CHAPTERS = [
+  {
+    key: 'foundations',
+    fa: { name: 'پایه‌ها', blurb: 'از سوال‌های مصاحبه تا هزینه‌ی واقعی توکن در فارسی.' },
+    en: { name: 'Foundations', blurb: 'From interview questions to the real cost of Persian tokens.' },
+  },
+  {
+    key: 'rag',
+    fa: { name: 'RAG در پروداکشن', blurb: 'از انتخاب Embedding و پایپ‌لاین سازمانی تا Guardrail، تناقض منابع و مانیتورینگ.' },
+    en: { name: 'RAG in production', blurb: 'From choosing embeddings and building an enterprise pipeline to guardrails, conflicting sources and monitoring.' },
+  },
+  {
+    key: 'agents',
+    fa: { name: 'Agentها و ابزارها', blurb: 'Agentهای مقاوم در برابر خطا، معماری Multi-Agent، طراحی ابزار و MCP، و خروجی ساخت‌یافته.' },
+    en: { name: 'Agents & tools', blurb: 'Crash-safe agents, multi-agent architecture, tool design with MCP, and structured outputs.' },
+  },
+] as const;
+
+export type Pair = { part: number; slug: string; chapter: string; date: string; fa: Post; en?: Post };
+
+// One entry per part, with both language versions side by side (Persian is the original).
+export const pairs = (): Pair[] =>
+  postsByLang('fa')
+    .map((fa) => ({
+      part: fa.meta.part,
+      slug: fa.meta.slug,
+      chapter: fa.meta.chapter ?? 'agents',
+      date: fa.meta.date,
+      fa,
+      en: findPost('en', fa.meta.slug),
+    }))
+    .sort((a, b) => a.part - b.part);

@@ -3,6 +3,7 @@ lang: "en"
 part: 3
 slug: "part-03"
 date: "2026-11-12"
+chapter: "rag"
 series: "From Research to Production"
 title: "Choosing an embedding model: why the top MTEB rank is not enough"
 summary: "🏆 Did you choose your embedding model because it ranks first on MTEB? It probably does not rank first on your data. Here we show how to find the right model with a domain golden set."

@@ -3,6 +3,7 @@ lang: "en"
 part: 2
 slug: "part-02"
 date: "2026-11-12"
+chapter: "foundations"
 series: "From Research to Production"
 title: "The token tax on Persian: how to measure and reduce it"
 summary: "💸 Depending on the tokenizer, a Persian sentence uses anywhere from slightly more to several times as many tokens as its English equivalent. That means a bigger bill, a shorter context and slower answers. Here we show how to measure this cost and reduce it."

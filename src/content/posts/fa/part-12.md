@@ -3,6 +3,7 @@ lang: "fa"
 part: 12
 slug: "part-12"
 date: "2026-12-02"
+chapter: "agents"
 series: "از ریسرچ تا پروداکشن"
 title: "Schema Engineering: وقتی ترتیب فیلدها دقت مدل رو عوض می‌کنه"
 summary: "با جابه‌جا کردن ترتیب دو فیلد در خروجی JSON، دقت یک مدل از ۳۱٪ به ۸۰٪ رسید!"

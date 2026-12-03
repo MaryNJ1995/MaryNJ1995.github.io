@@ -9,7 +9,7 @@ const fa = lang === 'fa';
 const mins = readingMinutes(post);
 ---
 
-<a class="post card hover reveal" href={`/writing/${lang}/${slug}/`} lang={lang} dir={fa ? 'rtl' : 'ltr'}>
+<a class="post card hover reveal" href={`/writing/${slug}/#${lang}`} lang={lang} dir={fa ? 'rtl' : 'ltr'}>
   <div class="post-top">
     <span class="part">{fa ? `قسمت ${faDigits(part)}` : `Part ${part}`}</span>
     <span class="date">{formatDate(date, lang)} · {fa ? `${faDigits(mins)} دقیقه` : `${mins} min read`}</span>

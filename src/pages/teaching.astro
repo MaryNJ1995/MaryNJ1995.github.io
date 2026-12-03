@@ -2,45 +2,61 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import { teaching, mentoring } from '../data/career';
+import { teaching, teachingIntro, mentoring } from '../data/career';
+
+const areas = ['Machine learning', 'Databases & SQL'] as const;
 ---
 
-<Base title="Teaching" description="Teaching by Maryam Najafi at the University of Limerick: CS4416 Database Systems, CS6401 Database Systems in Practice, CS4168 Data Mining, and labs in NLP, AI, data science and Python.">
+<Base title="Teaching" description="Maryam Najafi teaches machine learning and database systems at the University of Limerick, in Dr. Nikola S. Nikolov's undergraduate and postgraduate modules.">
   <PageHero
     eyebrow="Teaching & mentoring"
     title="Teaching"
-    lede="Since 2024 I have taught labs and tutorials at the University of Limerick for undergraduate and postgraduate students, from SQL and database design to data mining, NLP and Python. Before that I mentored engineers as a technical team lead."
+    lede={`Since ${teachingIntro.since} I have taught at the University of Limerick in ${teachingIntro.lead}’s modules on machine learning and database systems, for undergraduate and postgraduate students. Before that, I mentored engineers as a technical team lead.`}
   />
 
-  <section class="section" style="padding-top: 24px;">
+  <section class="section" style="padding-top: 20px;">
     <div class="container">
-      <div class="grid-2">
-        {
-          teaching.map((c) => (
-            <article class="card hover course reveal">
-              <div class="c-top">
-                <span class="code">{c.code}</span>
-                <span class="chip">{c.term}</span>
+      {
+        areas.map((area) => (
+          <div class="area">
+            <div class="area-head reveal">
+              <span class="area-ic">
+                <Icon name={area === 'Machine learning' ? 'spark' : 'layers'} />
+              </span>
+              <div>
+                <h2>{area}</h2>
+                <p>
+                  {teachingIntro.lead} · {teachingIntro.dept}
+                </p>
               </div>
-              <h2>{c.title}</h2>
-              <p class="meta">
-                <Icon name="cap" /> {c.level} · {c.role}
-              </p>
-              <ul class="topics">
-                {c.topics.map((t) => (
-                  <li>{t}</li>
+            </div>
+            <div class="grid-2">
+              {teaching
+                .filter((c) => c.area === area)
+                .map((c) => (
+                  <article class="card course reveal">
+                    <div class="c-top">
+                      <span class="code">{c.code}</span>
+                      <span class="chip">{c.level}</span>
+                    </div>
+                    <h3>{c.title}</h3>
+                    <ul class="topics">
+                      {c.topics.map((t) => (
+                        <li>{t}</li>
+                      ))}
+                    </ul>
+                  </article>
                 ))}
-              </ul>
-            </article>
-          ))
-        }
-      </div>
+            </div>
+          </div>
+        ))
+      }
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <span class="eyebrow reveal">Mentoring & outreach</span>
+      <span class="eyebrow reveal">Mentoring & knowledge sharing</span>
       <h2 class="section-title reveal" style="margin-bottom: 28px;">Beyond the classroom</h2>
       <div class="grid-2">
         {
@@ -61,6 +77,39 @@ import { teaching, mentoring } from '../data/career';
 </Base>
 
 <style>
+  .area + .area {
+    margin-top: 56px;
+  }
+  .area-head {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .area-ic {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--aqua-soft);
+    color: var(--accent);
+    flex: none;
+  }
+  .area-ic :global(svg) {
+    width: 22px;
+    height: 22px;
+  }
+  .area-head h2 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 30px;
+  }
+  .area-head p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
   .course {
     display: flex;
     flex-direction: column;
@@ -80,37 +129,22 @@ import { teaching, mentoring } from '../data/career';
     letter-spacing: 0.04em;
     padding: 4px 10px;
     border-radius: 8px;
-    background: var(--accent-soft);
+    background: var(--aqua-soft);
   }
-  .course h2 {
+  .course h3 {
     font-family: var(--font-serif);
     font-weight: 500;
-    font-size: 26px;
-    margin-top: 6px;
-  }
-  .meta {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--muted);
-    font-size: 14.5px;
-    margin: 0;
-  }
-  .meta :global(svg) {
-    width: 16px;
-    height: 16px;
+    font-size: 24px;
+    margin-top: 4px;
   }
   .topics {
-    margin: 8px 0 0;
+    margin: 4px 0 0;
     padding-left: 18px;
     color: var(--ink-2);
     font-size: 15px;
-    columns: 2;
-    column-gap: 28px;
   }
   .topics li {
     margin-bottom: 6px;
-    break-inside: avoid;
   }
   .topics li::marker {
     color: var(--accent);
@@ -125,10 +159,5 @@ import { teaching, mentoring } from '../data/career';
   }
   .more {
     margin-top: 24px;
-  }
-  @media (max-width: 640px) {
-    .topics {
-      columns: 1;
-    }
   }
 </style>

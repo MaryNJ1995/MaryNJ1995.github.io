@@ -3,201 +3,316 @@ import Icon from './Icon.astro';
 import { ME, type Pub } from '../data/publications';
 interface Props {
   pub: Pub;
+  label?: string;
   compact?: boolean;
 }
-const { pub, compact = false } = Astro.props;
-const typeLabel = pub.type === 'journal' ? 'Journal' : pub.type === 'under-review' ? 'Under review' : 'Conference & shared task';
+const { pub, label, compact = false } = Astro.props;
+const main = pub.links[0]?.url;
+const sid = `${pub.id}-summary`;
+const bid = `${pub.id}-bib`;
 ---
 
-<article class="pub reveal" id={compact ? undefined : pub.id} data-type={pub.type} data-award={pub.award || pub.featured ? '1' : '0'}>
-  <div class="pub-meta">
-    <span class="pub-year">{pub.year}</span>
-    <span class:list={['chip', pub.type === 'journal' ? 'accent' : pub.type === 'under-review' ? '' : 'teal']}>{pub.venueShort}</span>
-    {
-      pub.award && (
-        <span class="chip gold">
-          <Icon name="trophy" class="ic" /> {pub.award}
-        </span>
-      )
-    }
-  </div>
-  <h3 class="pub-title">{pub.title}</h3>
-  <p class="pub-authors">
-    {
-      pub.authors.map((a, i) => (
-        <>
-          <span class:list={[{ me: a === ME }]}>
-            {a}
-            {pub.equal && i < 2 && <sup title="Equal contribution">*</sup>}
-          </span>
-          {i < pub.authors.length - 1 && ', '}
-        </>
-      ))
-    }
-  </p>
-  {!compact && <p class="pub-venue">{pub.venue}</p>}
-  <p class="pub-summary">{pub.summary}</p>
+<article class:list={['pub', 'reveal', { compact }]} id={compact ? undefined : pub.id}>
   {
-    !compact && pub.contribution && (
-      <p class="pub-contrib">
-        <strong>My role.</strong> {pub.contribution}
-      </p>
+    !compact && (
+      <div class="pub-label" aria-hidden={label ? undefined : 'true'}>
+        {label && <span class="lab">{label}</span>}
+        <span class="yr">{pub.year}</span>
+      </div>
     )
   }
-  <div class="pub-links">
+  <div class="pub-main">
+    <h3 class="pub-title">
+      {main ? <a href={main} target="_blank" rel="noopener">{pub.title}</a> : pub.title}
+    </h3>
+    <p class="pub-authors">
+      {
+        pub.authors.map((a, i) => (
+          <>
+            <span class:list={[{ me: a === ME }]}>
+              {a}
+              {pub.equal && i < 2 && <sup title="Equal contribution">*</sup>}
+            </span>
+            {i < pub.authors.length - 1 && ', '}
+          </>
+        ))
+      }
+    </p>
+    <p class="pub-venue">
+      <em>{compact ? pub.venueShort : pub.venue}</em>
+      {compact && <span class="dot">·</span>}
+      {compact && <span>{pub.year}</span>}
+      {
+        pub.award && (
+          <span class="award">
+            <Icon name="trophy" /> {pub.award}
+          </span>
+        )
+      }
+      {!compact && pub.type === 'journal' && <span class="q1">Q1 journal</span>}
+    </p>
+    <div class="pub-actions">
+      {
+        pub.links.map((l) => (
+          <a href={l.url} target="_blank" rel="noopener">
+            {l.label}
+            <Icon name="external" />
+          </a>
+        ))
+      }
+      {
+        !compact && (
+          <button type="button" class="tog" aria-expanded="false" aria-controls={sid}>
+            Summary
+          </button>
+        )
+      }
+      {
+        !compact && pub.bibtex && (
+          <button type="button" class="tog" aria-expanded="false" aria-controls={bid}>
+            BibTeX
+          </button>
+        )
+      }
+    </div>
     {
-      pub.links.map((l) => (
-        <a class="btn small" href={l.url} target="_blank" rel="noopener">
-          <Icon name={l.label === 'Code' || l.label.includes('code') ? 'code' : 'file'} />
-          {l.label}
-        </a>
-      ))
+      !compact && (
+        <div class="panel" id={sid} hidden>
+          <p>{pub.summary}</p>
+          {pub.contribution && (
+            <p class="contrib">
+              <strong>My contribution.</strong> {pub.contribution}
+            </p>
+          )}
+        </div>
+      )
     }
     {
       !compact && pub.bibtex && (
-        <details class="bib">
-          <summary class="btn small">
-            <Icon name="quote" /> BibTeX
-          </summary>
-          <div class="bib-box">
-            <pre>{pub.bibtex}</pre>
-            <button class="btn small copy" type="button" data-copy={pub.bibtex}>
-              <Icon name="copy" /> Copy
-            </button>
-          </div>
-        </details>
+        <div class="panel bib" id={bid} hidden>
+          <pre>{pub.bibtex}</pre>
+          <button class="copy" type="button" data-copy={pub.bibtex}>
+            <Icon name="copy" /> Copy
+          </button>
+        </div>
       )
     }
   </div>
-  <span class="sr-only">{typeLabel}</span>
 </article>
 
 <style>
   .pub {
-    position: relative;
-    padding: 26px 0 28px;
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 20px;
+    padding: 24px 0;
     border-bottom: 1px solid var(--line);
   }
-  .pub-meta {
+  .pub.compact {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 22px 0;
+  }
+  .pub-label {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 10px;
-  }
-  .pub-year {
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 4px;
     font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--muted);
   }
-  .ic {
-    width: 14px;
-    height: 14px;
+  .lab {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .yr {
+    font-size: 12.5px;
+    color: var(--muted);
   }
   .pub-title {
     font-family: var(--font-serif);
-    font-size: 21px;
-    line-height: 1.35;
+    font-size: 20px;
+    line-height: 1.38;
     font-weight: 500;
-    letter-spacing: -0.012em;
-    margin-bottom: 8px;
-    max-width: 880px;
+    letter-spacing: -0.01em;
+    margin: 0 0 6px;
+    max-width: 900px;
     font-variation-settings: 'opsz' 48;
   }
-  .pub[data-award='1']::before {
-    content: '';
-    position: absolute;
-    left: -18px;
-    top: 30px;
-    bottom: 30px;
-    width: 3px;
-    border-radius: 3px;
-    background: var(--aqua);
+  .pub-title a {
+    background-image: linear-gradient(var(--aqua), var(--aqua));
+    background-size: 0% 2px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.25s ease;
+  }
+  .pub-title a:hover {
+    background-size: 100% 2px;
   }
   .pub-authors {
     color: var(--muted);
-    font-size: 15px;
-    margin-bottom: 4px;
+    font-size: 14.5px;
+    margin: 0 0 3px;
   }
   .pub-authors .me {
     color: var(--ink);
     font-weight: 600;
-    text-decoration: underline;
-    text-decoration-color: var(--aqua);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
   }
   .pub-venue {
-    font-size: 14px;
-    color: var(--muted);
-    font-style: italic;
-    margin-bottom: 10px;
-  }
-  .pub-summary {
-    color: var(--ink-2);
-    max-width: 860px;
-    margin-bottom: 10px;
-  }
-  .pub-contrib {
-    font-size: 14.5px;
-    color: var(--muted);
-    max-width: 860px;
-    border-left: 2px solid var(--accent);
-    padding-left: 12px;
-  }
-  .pub-contrib strong {
-    color: var(--ink);
-  }
-  .pub-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    align-items: flex-start;
-    margin-top: 14px;
+    align-items: center;
+    gap: 6px 12px;
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
   }
-  .bib summary {
-    list-style: none;
+  .pub-venue .dot {
+    margin: 0 -6px;
   }
-  .bib summary::-webkit-details-marker {
-    display: none;
+  .award,
+  .q1 {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 1px 9px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 550;
+    font-style: normal;
   }
-  .bib[open] summary {
-    border-color: var(--accent);
-    color: var(--accent);
+  .award {
+    color: var(--gold-ink);
+    background: var(--gold-soft);
   }
-  .bib-box {
-    position: relative;
+  .award :global(svg) {
+    width: 13px;
+    height: 13px;
+  }
+  .q1 {
+    color: var(--ink);
+    background: var(--aqua-soft);
+  }
+  .pub-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
     margin-top: 10px;
-    width: min(860px, calc(100vw - 48px));
+    font-size: 13.5px;
   }
-  .bib-box pre {
+  .pub-actions a,
+  .tog {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--accent);
+    font-weight: 550;
+  }
+  .pub-actions a :global(svg) {
+    width: 12px;
+    height: 12px;
+    opacity: 0.7;
+  }
+  .pub-actions a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .tog {
+    font: inherit;
+    font-weight: 550;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+  .tog::after {
+    content: '+';
+    font-family: var(--font-mono);
+    margin-left: 2px;
+  }
+  .tog[aria-expanded='true']::after {
+    content: '−';
+  }
+  .panel {
+    margin-top: 12px;
+    max-width: 880px;
+    padding: 14px 18px;
+    border-left: 2px solid var(--aqua);
+    background: var(--bg-2);
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+    color: var(--ink-2);
+  }
+  .panel p {
+    margin: 0 0 8px;
+  }
+  .panel p:last-child {
+    margin: 0;
+  }
+  .contrib {
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+  .contrib strong {
+    color: var(--ink);
+  }
+  .bib {
+    position: relative;
+    padding: 0;
+  }
+  .bib pre {
     margin: 0;
     padding: 16px 18px;
-    background: var(--bg-2);
-    border: 1px solid var(--line);
-    border-radius: 10px;
     font-family: var(--font-mono);
     font-size: 12.5px;
     line-height: 1.6;
     overflow-x: auto;
     color: var(--ink-2);
   }
-  .bib-box .copy {
+  .copy {
     position: absolute;
     top: 10px;
     right: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font: inherit;
+    font-size: 12.5px;
+    padding: 4px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--line-2);
+    background: var(--surface);
+    color: var(--ink-2);
+    cursor: pointer;
   }
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
+  .copy :global(svg) {
+    width: 13px;
+    height: 13px;
+  }
+  @media (max-width: 640px) {
+    .pub {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .pub-label {
+      flex-direction: row;
+      gap: 10px;
+    }
   }
 </style>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>('button.copy[data-copy]').forEach((b) => {
+  document.querySelectorAll<HTMLButtonElement>('.pub .tog').forEach((b) => {
+    if (b.dataset.bound) return;
+    b.dataset.bound = '1';
+    b.addEventListener('click', () => {
+      const panel = document.getElementById(b.getAttribute('aria-controls') || '');
+      if (!panel) return;
+      const open = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', String(!open));
+      panel.hidden = open;
+    });
+  });
+  document.querySelectorAll<HTMLButtonElement>('.pub button.copy[data-copy]').forEach((b) => {
     if (b.dataset.bound) return;
     b.dataset.bound = '1';
     b.addEventListener('click', async () => {

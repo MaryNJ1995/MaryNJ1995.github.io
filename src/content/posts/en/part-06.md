@@ -3,6 +3,7 @@ lang: "en"
 part: 6
 slug: "part-06"
 date: "2026-11-18"
+chapter: "rag"
 series: "From Research to Production"
 title: "Guardrails in RAG: the art of not answering"
 summary: "🛡️ Air Canada's chatbot promised a discount that the company's own policy ruled out; the tribunal said the chatbot's word is the company's word. Our RAG can also answer an unrelated question so confidently that it is no different from deception. Sometimes the art of AI is \"not answering\"."

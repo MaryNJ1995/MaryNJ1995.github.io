@@ -3,6 +3,7 @@ lang: "en"
 part: 1
 slug: "part-01"
 date: "2026-11-11"
+chapter: "foundations"
 series: "From Research to Production"
 title: "Six GenAI and NLP interview questions: weak vs senior answers"
 summary: "🎯 GenAI and NLP interview questions haven't changed, but the answers that get accepted have: candidates know the definitions but get stuck on trade-offs and failure modes. Here we go through six questions, each with a weak answer and a senior answer."

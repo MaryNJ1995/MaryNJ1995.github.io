@@ -3,6 +3,7 @@ lang: "en"
 part: 10
 slug: "part-10"
 date: "2026-11-28"
+chapter: "agents"
 series: "From Research to Production"
 title: "How many agents do we really need? From automation to multi-agent"
 summary: "You designed four AI agents. One makes a mistake, and the other three agents confirm that same mistake."

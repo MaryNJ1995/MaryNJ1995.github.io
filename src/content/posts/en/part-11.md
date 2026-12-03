@@ -3,6 +3,7 @@ lang: "en"
 part: 11
 slug: "part-11"
 date: "2026-11-30"
+chapter: "agents"
 series: "From Research to Production"
 title: "From function calling to MCP: getting agent tool design right"
 summary: "To improve its AI agent, Vercel's engineering team removed 80% of the agent's tools instead of adding new features!"

@@ -2,13 +2,13 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import { profile, researchThemes, skills } from '../data/profile';
+import { researchThemes } from '../data/profile';
 import { publications } from '../data/publications';
 
 const byTheme: Record<string, string[]> = {
+  agents: [],
   continual: [],
   peft: ['najafi2026peft'],
-  agents: [],
   trust: ['tavan2024binoculars', 'najafi2024toxicleanse', 'najafi2022authorship', 'tavan2023sexism'],
 };
 const pubTitle = (id: string) => publications.find((p) => p.id === id);
@@ -17,8 +17,8 @@ const pubTitle = (id: string) => publications.find((p) => p.id === id);
 <Base title="Research" description="Research by Maryam Najafi: continual learning for LLMs, parameter-efficient fine-tuning (LoRA), LLM agents and RAG, and trustworthy language AI.">
   <PageHero
     eyebrow="Research"
-    title="Teaching models new tasks without erasing old ones"
-    lede="My PhD at the University of Limerick studies continual learning for large language models with LoRA adapters. Around it sit three threads I have worked on for years: efficient adaptation, LLM agents and retrieval, and language AI people can trust."
+    title="Language models that keep learning, and systems that hold up"
+    lede="My doctoral research at the University of Limerick studies continual learning for large language models. Around it sit three threads I have led in industry and research for years: agentic and retrieval systems, efficient adaptation, and language AI people can trust."
   />
 
   <section class="section">
@@ -79,26 +79,6 @@ const pubTitle = (id: string) => publications.find((p) => p.id === id);
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <span class="eyebrow reveal">Toolbox</span>
-      <h2 class="section-title reveal" style="margin-bottom: 32px;">Methods and tools I use</h2>
-      <div class="grid-4">
-        {
-          skills.map((g) => (
-            <div class="card reveal">
-              <h3 class="sk-title">{g.group}</h3>
-              <div class="tags">
-                {g.items.map((s) => (
-                  <span class="chip">{s}</span>
-                ))}
-              </div>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
 </Base>
 
 <style>

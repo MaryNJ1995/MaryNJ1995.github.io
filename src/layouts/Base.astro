@@ -30,14 +30,14 @@ const nav = [
   { href: '/research/', label: 'Research' },
   { href: '/publications/', label: 'Publications' },
   { href: '/experience/', label: 'Experience' },
-  { href: '/projects/', label: 'Projects' },
   { href: '/teaching/', label: 'Teaching' },
   { href: '/writing/', label: 'Writing' },
   { href: '/cv/', label: 'CV' },
+  { href: '/#contact', label: 'Contact' },
 ];
-const isCurrent = (href: string) => path === href || path.startsWith(href);
+const isCurrent = (href: string) => !href.includes('#') && (path === href || path.startsWith(href));
 
-const sameAs = [profile.links.scholar, profile.links.github, profile.links.linkedin, profile.links.acl];
+const sameAs = [profile.links.scholar, profile.links.linkedin, profile.links.github, profile.links.acl];
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -137,13 +137,13 @@ const jsonLd = {
         </div>
         <div class="socials">
           <a href={profile.links.scholar} aria-label="Google Scholar" rel="me noopener" target="_blank"><Icon name="scholar" /></a>
-          <a href={profile.links.github} aria-label="GitHub" rel="me noopener" target="_blank"><Icon name="github" /></a>
           <a href={profile.links.linkedin} aria-label="LinkedIn" rel="me noopener" target="_blank"><Icon name="linkedin" /></a>
+          <a href={profile.links.github} aria-label="GitHub" rel="me noopener" target="_blank"><Icon name="github" /></a>
           {profile.email && <a href={`mailto:${profile.email}`} aria-label="Email"><Icon name="mail" /></a>}
         </div>
       </div>
       <div class="container" style="margin-top: 22px; font-size: 13px;">
-        © {new Date().getFullYear()} {profile.name}. Built with Astro, hosted on GitHub Pages.
+        © {new Date().getFullYear()} {profile.name}
       </div>
     </footer>
 
