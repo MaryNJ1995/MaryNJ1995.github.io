@@ -6,9 +6,9 @@ import { publications, underReview, ME } from '../data/publications';
 import { experience, education, awards, teaching, teachingIntro, mentoring } from '../data/career';
 
 const achievements = [
-  'Led the technical team behind Danabot, a conversational AI platform for banking and healthcare clients, for two and a half years.',
   'Designed a multi-agent medical question-answering assistant in LangGraph that improved reasoning performance by 18%.',
-  'Delivered retrieval-augmented assistants for banking clients, and today a finance-document assistant for Ifac.',
+  'Led the technical team behind Danabot, a conversational AI platform for banking and healthcare clients, for two and a half years.',
+  'Delivered retrieval-augmented assistants for banking clients, and today agentic RAG and GraphRAG assistants on Ifac’s finance data.',
   'Lead author of PEFT Unlocked, Artificial Intelligence Review (Springer, Q1, 2026).',
   'First place of 30 teams at PAN @ CLEF 2024, and best approach at PAN @ CLEF 2022.',
 ];
@@ -27,7 +27,7 @@ const courseList = teaching.map((c) => `${c.code} ${c.title}`).join(', ');
         <div>
           <h1>{profile.name}</h1>
           <p class="cv-role">{profile.role}</p>
-          <p class="cv-focus">LLM agents · Enterprise RAG · Continual learning for LLMs</p>
+          <p class="cv-focus">Agentic & multi-agent AI · Enterprise RAG · AI consulting · Continual learning for LLMs</p>
         </div>
         <ul class="cv-contact">
           <li>{profile.location}</li>
@@ -42,15 +42,22 @@ const courseList = teaching.map((c) => `${c.code} ${c.title}`).join(', ');
       <section>
         <h2>Profile</h2>
         <p class="lead">
-          Senior AI researcher and technical lead with more than eight years in NLP and language models. I led the technical team behind Danabot, a conversational AI platform for banking and healthcare clients, turning client needs into LLM programmes and mentoring the engineers who delivered them. I combine hands-on depth in agentic and retrieval-augmented systems with research leadership, including a lead-author Q1 journal review and two first places at PAN @ CLEF, and I hold every system to the same standard: equal budgets, tuned baselines and clear release criteria.
+          Senior agentic AI researcher, technical lead and AI consultant with more than eight years in NLP and language models. I design agentic and multi-agent LLM systems that hold up in production, advise organisations on where agents pay off, and lead the teams that build them; at Part AI Research Center I led the technical team behind Danabot, a conversational AI platform for banking and healthcare clients. My doctoral research at the University of Limerick is on how LLMs and agents keep learning without forgetting, and I hold every system to the same standard: equal budgets, tuned baselines and clear release criteria.
         </p>
       </section>
 
       <section>
-        <h2>Key achievements</h2>
-        <ul class="ach">
-          {achievements.map((a) => <li>{a}</li>)}
-        </ul>
+        <h2>Toolkit</h2>
+        <dl class="tk">
+          {
+            toolkit.map((g) => (
+              <>
+                <dt>{g.group}</dt>
+                <dd>{g.items}</dd>
+              </>
+            ))
+          }
+        </dl>
       </section>
 
       <section>
@@ -66,6 +73,15 @@ const courseList = teaching.map((c) => `${c.code} ${c.title}`).join(', ');
           }
         </div>
       </section>
+
+      <section>
+        <h2>Key achievements</h2>
+        <ul class="ach">
+          {achievements.map((a) => <li>{a}</li>)}
+        </ul>
+      </section>
+
+
 
       <section>
         <h2>Professional experience</h2>
@@ -171,7 +187,7 @@ const courseList = teaching.map((c) => `${c.code} ${c.title}`).join(', ');
       </section>
 
       <section>
-        <h2>Awards & funding</h2>
+        <h2>Awards & scholarships</h2>
         <ul>
           {
             awards.map((a) => (
@@ -184,9 +200,8 @@ const courseList = teaching.map((c) => `${c.code} ${c.title}`).join(', ');
       </section>
 
       <section class="last">
-        <h2>Languages & toolkit</h2>
-        <p><strong>Languages:</strong> {profile.languages.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(' · ')}</p>
-        <p><strong>Toolkit:</strong> {toolkit}</p>
+        <h2>Languages</h2>
+        <p>{profile.languages.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(' · ')}</p>
       </section>
     </article>
   </div>
@@ -292,6 +307,21 @@ const courseList = teaching.map((c) => `${c.code} ${c.title}`).join(', ');
   .exp-grid span {
     color: var(--muted);
   }
+  .tk {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    gap: 6px 18px;
+    margin: 0;
+    font-size: 14.5px;
+  }
+  .tk dt {
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .tk dd {
+    margin: 0;
+    color: var(--ink-2);
+  }
   .entry {
     margin-bottom: 16px;
   }
@@ -357,6 +387,13 @@ const courseList = teaching.map((c) => `${c.code} ${c.title}`).join(', ');
     }
     .exp-grid {
       grid-template-columns: 1fr;
+    }
+    .tk {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+    .tk dd {
+      margin-bottom: 8px;
     }
   }
   @media print {
