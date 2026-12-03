@@ -255,6 +255,6 @@ export const underReview: Pub[] = [
     type: 'under-review',
     summary:
       'A curated dataset of 25 million double-entry bookkeeping transactions from Irish farms, with benchmarks for farm-income nowcasting and automatic coding of bank payments.',
-    links: [{ label: 'Benchmark code', url: 'https://github.com/MaryNJ1995/farm-accounts-benchmarks' }],
+    links: [{ label: 'Benchmark code', url: 'https://github.com/MaryamNajafiAI/farm-accounts-benchmarks' }],
   },
 ];

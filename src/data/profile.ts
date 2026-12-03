@@ -14,7 +14,7 @@ export const profile = {
   links: {
     scholar: 'https://scholar.google.com/citations?user=puRlOcwAAAAJ&hl=en',
     linkedin: 'https://www.linkedin.com/in/maryaminj',
-    github: 'https://github.com/MaryNJ1995',
+    github: 'https://github.com/MaryamNajafiAI',
     orcid: 'https://orcid.org/0000-0001-5025-2044',
     acl: 'https://aclanthology.org/people/maryam-najafi/',
   },

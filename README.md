@@ -1,8 +1,8 @@
-# marynj1995.github.io
+# maryamnajafiai.github.io
 
 Personal website of **Maryam Najafi**, senior AI researcher and technical lead: a short home page (About plus CV / Publications / Projects tabs), CV, publications, a one-line-per-project list, teaching, the bilingual (Persian / English) series **From Research to Production · از ریسرچ تا پروداکشن**, and a Contact me popup.
 
-Live at **https://marynj1995.github.io**. Built with [Astro](https://astro.build). The source lives on `main`; the built site is published to the `gh-pages` branch, which GitHub Pages serves.
+Live at **https://maryamnajafiai.github.io**. Built with [Astro](https://astro.build). The source lives on `main`; the built site is published to the `gh-pages` branch, which GitHub Pages serves.
 
 Design: editorial layout, Fraunces / Inter / JetBrains Mono / Vazirmatn, light and dark themes, with a palette built around PANTONE 14-4812 **Aqua Splash**, the Pantone Color of the Year 2027 (`#85CED1`). Aqua Splash is used for diagrams and highlights; the darker `#176B70` carries text-level links and buttons so contrast stays above WCAG AA.
 
