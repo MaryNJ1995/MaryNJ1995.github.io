@@ -23,7 +23,7 @@ export const profile = {
   intro: [
     'I am a senior AI researcher and technical lead with more than eight years in NLP and language models, across research labs, enterprise products and university teaching.',
     'At Part AI Research Center I led the technical team behind Danabot, a conversational AI platform for banking and healthcare clients, for two and a half years: I turned client needs into scoped LLM programmes, set the research and engineering plan, and mentored the engineers who delivered multi-agent assistants, retrieval-augmented chatbots and bilingual language services.',
-    'Today I combine funded doctoral research at the University of Limerick, on how LLMs keep learning without forgetting, with applied AI work for industry on finance data, and I teach machine learning and database systems at UL.',
+    'Today I combine doctoral research at the University of Limerick, on how LLMs keep learning without forgetting, with applied AI work for industry on finance data, and I teach machine learning and database systems at UL.',
   ],
   principle:
     'I care about fair evaluation: equal budgets, tuned baselines and clear metrics. In my own experiments, several published methods did not beat a well-tuned baseline, and that shapes how I design, review and report every study.',

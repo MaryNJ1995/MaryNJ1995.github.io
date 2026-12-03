@@ -39,10 +39,10 @@ export const experience: Job[] = [
     period: 'Jan 2024 – Present',
     kind: 'academia',
     roles: [
-      { title: 'Doctoral Researcher, Artificial Intelligence (funded)', period: 'Jan 2024 – Present' },
+      { title: 'Doctoral Researcher, Artificial Intelligence', period: 'Jan 2024 – Present' },
       { title: 'Teaching, Machine Learning & Database Systems', period: 'Sep 2024 – Present' },
     ],
-    summary: 'Funded research on how large language models keep learning without forgetting, alongside university teaching.',
+    summary: 'Doctoral research on how large language models keep learning without forgetting, alongside university teaching.',
     points: [
       'Research on continual learning for LLMs: predicting when a new task will interfere with existing knowledge and choosing the right protection for each task, benchmarked against well-tuned LoRA baselines under equal budgets.',
       'Lead author of PEFT Unlocked, a review of parameter-efficient fine-tuning in Artificial Intelligence Review (Springer, Q1).',
@@ -79,7 +79,7 @@ export const education = [
     period: '2024 – 2027 (expected)',
     points: [
       'Thesis: Weight optimisation during training of NLP applications.',
-      'Funded by Research Ireland, Centre for Research Training in Artificial Intelligence (Grant 18/CRT/6223).',
+      'Research Ireland scholarship, Centre for Research Training in Artificial Intelligence (Grant 18/CRT/6223).',
       'Supervisors: Simon Colreavy-Donnelly and Salaheddin Alakkari.',
     ],
   },
@@ -160,8 +160,8 @@ export const awards = [
   },
   {
     year: '2024',
-    title: 'Funded doctoral position',
-    detail: 'Research Ireland Centre for Research Training in Artificial Intelligence, 2024 – 2027',
+    title: 'Research Ireland doctoral scholarship',
+    detail: 'Centre for Research Training in Artificial Intelligence, 2024 – 2027',
   },
   {
     year: '2022',
@@ -197,7 +197,7 @@ export const news = [
   },
   {
     date: 'Jan 2024',
-    text: 'Began funded doctoral research at the University of Limerick (Research Ireland CRT-AI).',
+    text: 'Began doctoral research at the University of Limerick (Research Ireland CRT-AI).',
   },
   {
     date: 'Aug 2022',
