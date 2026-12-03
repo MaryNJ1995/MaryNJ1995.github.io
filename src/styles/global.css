@@ -831,6 +831,26 @@ section {
   color: var(--coral);
   font-size: 14px;
 }
+.cf-status {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.cf-status.ok {
+  color: var(--accent);
+  font-weight: 600;
+}
+.cf-status.error {
+  color: var(--coral);
+}
+.cf-status a {
+  color: inherit;
+  text-decoration: underline;
+}
+.btn.send[disabled] {
+  opacity: 0.7;
+  cursor: progress;
+}
 .cd-channels {
   list-style: none;
   margin: 0;
