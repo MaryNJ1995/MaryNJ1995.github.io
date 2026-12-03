@@ -27,13 +27,11 @@ const ogImage = new URL('/og.png', Astro.site);
 const path = Astro.url.pathname.replace(/\/+$/, '/') || '/';
 
 const nav = [
-  { href: '/research/', label: 'Research' },
-  { href: '/publications/', label: 'Publications' },
-  { href: '/experience/', label: 'Experience' },
-  { href: '/teaching/', label: 'Teaching' },
-  { href: '/writing/', label: 'Writing' },
   { href: '/cv/', label: 'CV' },
-  { href: '/#contact', label: 'Contact' },
+  { href: '/publications/', label: 'Publications' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/writing/', label: 'Writing' },
+  { href: '/teaching/', label: 'Teaching' },
 ];
 const isCurrent = (href: string) => !href.includes('#') && (path === href || path.startsWith(href));
 
@@ -114,6 +112,10 @@ const jsonLd = {
           }
         </ul>
         <div class="nav-actions">
+          <button class="chat-btn" id="contact-open" type="button" aria-haspopup="dialog" aria-controls="contact-dialog" title="Contact me">
+            <Icon name="chat" />
+            <span>Contact me</span>
+          </button>
           <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
             <Icon name="moon" class="theme-light-icon" />
             <Icon name="sun" class="theme-dark-icon" />
@@ -128,6 +130,45 @@ const jsonLd = {
     <main id="main">
       <slot />
     </main>
+
+    <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="cd-title" dir="ltr">
+      <div class="cd">
+        <div class="cd-head">
+          <div>
+            <span class="eyebrow">Contact me</span>
+            <h2 id="cd-title">Send me a message</h2>
+            <p>For advice on LLM agents and retrieval systems, research collaborations, or a talk. You can attach a file of up to 10 MB.</p>
+          </div>
+          <button class="icon-btn" type="button" data-close aria-label="Close"><Icon name="close" /></button>
+        </div>
+        <div class="cd-body">
+          <form class="cd-form" id="contact-form" action={`https://formsubmit.co/${profile.email}`} method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="_subject" value="New message from marynj1995.github.io" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_next" value="https://marynj1995.github.io/thanks/" />
+            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="row2">
+              <label><span>Name</span><input type="text" name="name" required autocomplete="name" /></label>
+              <label><span>Email</span><input type="email" name="email" required autocomplete="email" /></label>
+            </div>
+            <label><span>Message</span><textarea name="message" rows="5" required></textarea></label>
+            <label>
+              <span>Attachment <em>(optional, up to 10 MB)</em></span>
+              <input type="file" name="attachment" id="cf-file" accept=".pdf,.doc,.docx,.txt,.md,.ppt,.pptx,.xls,.xlsx,.csv,.png,.jpg,.jpeg,.zip" />
+            </label>
+            <p class="cf-error" id="cf-error" role="alert" hidden>The file is larger than 10 MB. Please attach a smaller file or send a link instead.</p>
+            <button class="btn primary send" type="submit"><Icon name="send" /> Send message</button>
+          </form>
+          <ul class="cd-channels" aria-label="Other ways to reach me">
+            {profile.email && <li><a href={`mailto:${profile.email}`}><Icon name="mail" /><span><b>Email</b>{profile.email}</span></a></li>}
+            <li><a href={profile.links.linkedin} target="_blank" rel="me noopener"><Icon name="linkedin" /><span><b>LinkedIn</b>maryaminj</span></a></li>
+            <li><a href={profile.links.scholar} target="_blank" rel="me noopener"><Icon name="scholar" /><span><b>Google Scholar</b>Publications</span></a></li>
+            <li><a href={profile.links.github} target="_blank" rel="me noopener"><Icon name="github" /><span><b>GitHub</b>MaryNJ1995</span></a></li>
+            <li class="static"><Icon name="pin" /><span><b>Location</b>{profile.location}</span></li>
+          </ul>
+        </div>
+      </div>
+    </dialog>
 
     <footer class="site-footer" dir="ltr">
       <div class="container footer-row">
@@ -148,6 +189,55 @@ const jsonLd = {
     </footer>
 
     <script is:inline>
+      (function () {
+        var dlg = document.getElementById('contact-dialog');
+        var openBtn = document.getElementById('contact-open');
+        function openContact() {
+          if (!dlg) return;
+          if (typeof dlg.showModal === 'function') {
+            if (!dlg.open) dlg.showModal();
+          } else {
+            dlg.setAttribute('open', '');
+          }
+          var first = dlg.querySelector('input[name="name"]');
+          if (first) setTimeout(function () { first.focus(); }, 50);
+        }
+        function closeContact() {
+          if (!dlg) return;
+          if (typeof dlg.close === 'function') dlg.close();
+          else dlg.removeAttribute('open');
+          if (location.hash === '#contact') history.replaceState(null, '', location.pathname + location.search);
+        }
+        if (openBtn) openBtn.addEventListener('click', openContact);
+        if (dlg) {
+          dlg.addEventListener('click', function (e) {
+            if (e.target === dlg) closeContact();
+          });
+          dlg.querySelectorAll('[data-close]').forEach(function (b) {
+            b.addEventListener('click', closeContact);
+          });
+        }
+        document.querySelectorAll('a[href="#contact"], a[href="/#contact"]').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            openContact();
+          });
+        });
+        if (location.hash === '#contact') openContact();
+        window.addEventListener('hashchange', function () {
+          if (location.hash === '#contact') openContact();
+        });
+        var file = document.getElementById('cf-file');
+        var err = document.getElementById('cf-error');
+        var form = document.getElementById('contact-form');
+        function tooBig() {
+          return file && file.files && file.files[0] && file.files[0].size > 10 * 1024 * 1024;
+        }
+        if (file) file.addEventListener('change', function () { if (err) err.hidden = !tooBig(); });
+        if (form) form.addEventListener('submit', function (e) {
+          if (tooBig()) { e.preventDefault(); if (err) err.hidden = false; }
+        });
+      })();
       (function () {
         var root = document.documentElement;
         var btn = document.getElementById('theme-toggle');

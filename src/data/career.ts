@@ -102,6 +102,7 @@ export type Course = {
   title: string;
   area: 'Machine learning' | 'Databases & SQL';
   level: string;
+  term: string;
   topics: string[];
 };
 
@@ -114,9 +115,10 @@ export const teachingIntro = {
 export const teaching: Course[] = [
   {
     code: 'CS4168',
-    title: 'Data Mining',
+    title: 'Machine Learning (Data Mining)',
     area: 'Machine learning',
     level: 'Undergraduate',
+    term: '2025/26 · Semester 2',
     topics: ['Supervised and unsupervised learning', 'Classification (ID3, k-NN and beyond)', 'Group machine-learning projects and their assessment'],
   },
   {
@@ -124,6 +126,7 @@ export const teaching: Course[] = [
     title: 'Database Systems in Practice',
     area: 'Databases & SQL',
     level: 'Postgraduate',
+    term: '2026/27 · Semester 1',
     topics: ['SQL querying and aggregation', 'Functional dependencies and keys', 'SQL injection and secure queries', 'Query tuning with indexes', 'Transaction management', 'NoSQL and distributed data'],
   },
   {
@@ -131,6 +134,7 @@ export const teaching: Course[] = [
     title: 'Database Systems',
     area: 'Databases & SQL',
     level: 'Undergraduate',
+    term: '2026/27 · Semester 1',
     topics: ['Joins, subqueries and set operators', 'Views, foreign keys and triggers', 'Normal forms and 3NF synthesis', 'Exam preparation'],
   },
 ];

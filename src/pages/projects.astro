@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { ongoing, completed, type Project } from '../data/projects';
+
+const groups: { title: string; items: Project[] }[] = [
+  { title: 'Current work', items: ongoing },
+  { title: 'Completed', items: completed },
+];
+---
+
+<Base title="Projects" description="Current and completed projects of Maryam Najafi: continual learning for LLMs, LoRA, agentic AI, retrieval systems and trustworthy language AI.">
+  <PageHero eyebrow="Projects" title="Projects" lede="What I am working on now, and what I have delivered, in one line each." />
+
+  <section class="section" style="padding-top: 16px;">
+    <div class="container">
+      {
+        groups.map((g) => (
+          <div class="group">
+            <h2 class="g-title reveal">
+              {g.title} <span>{g.items.length}</span>
+            </h2>
+            <ul class="plist">
+              {g.items.map((p) => (
+                <li class="reveal">
+                  <div class="p-main">
+                    <h3>{p.title}</h3>
+                    <p>{p.line}</p>
+                  </div>
+                  <div class="p-meta">
+                    <span class:list={['status', p.status.toLowerCase().replace(' ', '-')]}>{p.status}</span>
+                    <span class="area">{p.area}</span>
+                    <span class="yr">{p.year}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .group + .group {
+    margin-top: 48px;
+  }
+  .g-title {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line-2);
+    display: flex;
+    gap: 10px;
+  }
+  .g-title span {
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .plist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .plist li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 24px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .p-main h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.35;
+  }
+  .p-main p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .p-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    align-items: center;
+    justify-content: flex-end;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .status {
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 12.5px;
+    border: 1px solid var(--line-2);
+  }
+  .status.in-progress,
+  .status.prototype {
+    background: var(--aqua-soft);
+    border-color: var(--aqua-line);
+    color: var(--ink);
+  }
+  .status.under-review {
+    background: var(--gold-soft);
+    border-color: transparent;
+    color: var(--gold-ink);
+  }
+  .area {
+    color: var(--ink-2);
+  }
+  .yr {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+  }
+  @media (max-width: 760px) {
+    .plist li {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .p-meta {
+      justify-content: flex-start;
+    }
+  }
+</style>

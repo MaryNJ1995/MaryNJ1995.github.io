@@ -1,6 +1,6 @@
 # marynj1995.github.io
 
-Personal website of **Maryam Najafi**, senior AI researcher and technical lead: research, publications, experience, teaching, CV, a contact form, and the bilingual (Persian / English) series **From Research to Production · از ریسرچ تا پروداکشن**.
+Personal website of **Maryam Najafi**, senior AI researcher and technical lead: a short home page (About plus CV / Publications / Projects tabs), CV, publications, a one-line-per-project list, teaching, the bilingual (Persian / English) series **From Research to Production · از ریسرچ تا پروداکشن**, and a Contact me popup.
 
 Live at **https://marynj1995.github.io**. Built with [Astro](https://astro.build). The source lives on `main`; the built site is published to the `gh-pages` branch, which GitHub Pages serves.
 
@@ -8,13 +8,14 @@ Design: editorial layout, Fraunces / Inter / JetBrains Mono / Vazirmatn, light a
 
 ## Edit content
 
-Everything on the main pages comes from three data files:
+Everything on the main pages comes from four data files:
 
 | File | What it holds |
 |---|---|
 | `src/data/profile.ts` | name, headline, links, intro, stats, research themes, expertise, toolkit, languages, **email** (empty = hidden; the contact form also sends here) |
 | `src/data/publications.ts` | papers, links, BibTeX, under-review work |
 | `src/data/career.ts` | experience, education, teaching (Dr. Nikolov's modules), mentoring, awards, news |
+| `src/data/projects.ts` | current and completed projects, one line each (keep them high level) |
 
 ## Add a post
 
@@ -45,7 +46,7 @@ Single line breaks are kept, so LinkedIn text can be pasted as is. Put the pinne
 
 ## Contact form
 
-The form in the Contact section posts to [FormSubmit](https://formsubmit.co/documentation), which emails each message (with an optional attachment of up to 10 MB in total) to the address in `profile.email`. The first message sent through the form triggers a one-time activation email from FormSubmit; click "Activate Form" in it once, and every later message arrives normally. Check the spam folder if the activation email does not appear.
+The "Contact me" button in the header opens a popup (also opened by any link to `/#contact`). Its form posts to [FormSubmit](https://formsubmit.co/documentation), which emails each message (with an optional attachment of up to 10 MB in total) to the address in `profile.email`. The first message sent through the form triggers a one-time activation email from FormSubmit; click "Activate Form" in it once, and every later message arrives normally. Check the spam folder if the activation email does not appear.
 
 ## Run locally
 

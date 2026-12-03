@@ -1,916 +1,336 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import LoraVisual from '../components/LoraVisual.astro';
-import SectionHead from '../components/SectionHead.astro';
-import PubItem from '../components/PubItem.astro';
-import PostCard from '../components/PostCard.astro';
-import { profile, stats, researchThemes } from '../data/profile';
-import { publications } from '../data/publications';
-import { experience, news, awards } from '../data/career';
-import { postsByLang, SERIES } from '../lib/posts';
+import { profile } from '../data/profile';
+import { publications, ME } from '../data/publications';
+import { experience, education } from '../data/career';
+import { ongoing, completed } from '../data/projects';
 
-const featuredPubs = publications.filter((p) => p.featured).slice(0, 4);
-const latestFa = postsByLang('fa').slice(0, 3);
-const latestEn = postsByLang('en').slice(0, 3);
-const themeIcons: Record<string, string> = { continual: 'layers', peft: 'spark', agents: 'users', trust: 'check' };
+const highlights = [
+  'Led the Danabot LLM team, 2022–2024',
+  'Funded PhD, University of Limerick',
+  '8 peer-reviewed papers',
+  '2× first place at PAN @ CLEF',
+];
 ---
 
 <Base>
-  <!-- HERO -->
-  <section class="hero">
-    <div class="grid-bg hero-grid" aria-hidden="true"></div>
-    <div class="container hero-inner">
-      <div class="hero-text">
-        <div class="hero-top reveal">
-          <span class="eyebrow">{profile.headline}</span>
-          <span class="avail"><span class="dot"></span>Available for advisory & research collaborations</span>
-        </div>
-        <h1 class="hero-name reveal">
+  <section class="home">
+    <div class="grid-bg home-grid" aria-hidden="true"></div>
+    <div class="container">
+      <div class="intro">
+        <span class="eyebrow reveal">{profile.headline}</span>
+        <h1 class="name reveal">
           {profile.name}
-          <span class="hero-name-fa fa" lang="fa">{profile.nameFa}</span>
+          <span class="name-fa fa" lang="fa">{profile.nameFa}</span>
         </h1>
-        <p class="hero-statement reveal">Learning beyond the <em>first training run.</em></p>
-        <p class="hero-role reveal">
-          {profile.role}, working on{' '}
-          {profile.focus.map((f, i) => <><span class="hl">{f}</span>{i < profile.focus.length - 2 ? ', ' : i === profile.focus.length - 2 ? ' and ' : '.'}</>)}
+        <p class="statement reveal">Learning beyond the <em>first training run.</em></p>
+        <p class="about reveal">
+          I am a senior AI researcher and technical lead with more than eight years in NLP and language models. I led the technical team behind Danabot, a conversational AI platform for banking and healthcare clients, and today I combine funded doctoral research at the University of Limerick, on how LLMs keep learning without forgetting, with applied agentic AI for industry and university teaching.
         </p>
-        <p class="hero-tagline reveal">{profile.tagline}</p>
-        <div class="hero-cta reveal">
-          <a class="btn primary" href="/publications/"><Icon name="book" /> Publications</a>
-          <a class="btn" href="/cv/"><Icon name="file" /> Curriculum vitae</a>
-          <a class="btn" href="/writing/"><Icon name="globe" /> Writing · <span class="fa" lang="fa">نوشته‌ها</span></a>
-        </div>
-        <div class="hero-social reveal">
-          <a href={profile.links.scholar} target="_blank" rel="me noopener"><Icon name="scholar" /> Scholar</a>
+        <ul class="hl reveal">
+          {highlights.map((h) => <li>{h}</li>)}
+        </ul>
+        <div class="links reveal">
           <a href={profile.links.linkedin} target="_blank" rel="me noopener"><Icon name="linkedin" /> LinkedIn</a>
+          <a href={profile.links.scholar} target="_blank" rel="me noopener"><Icon name="scholar" /> Scholar</a>
+          <a href={profile.links.github} target="_blank" rel="me noopener"><Icon name="github" /> GitHub</a>
           {profile.email && <a href={`mailto:${profile.email}`}><Icon name="mail" /> Email</a>}
-          <span class="loc"><Icon name="pin" /> {profile.location}</span>
+          <span><Icon name="pin" /> {profile.location}</span>
         </div>
       </div>
-      <div class="hero-visual reveal">
-        <LoraVisual />
-      </div>
-    </div>
 
-    <div class="container">
-      <dl class="stats reveal">
-        {
-          stats.map((s) => (
-            <div class="stat">
-              <dt>{s.value}</dt>
-              <dd>{s.label}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section class="section" id="about">
-    <div class="container about">
-      <div>
-        <SectionHead num="01" eyebrow="About" title="Research that has to survive production" />
-        {profile.intro.map((p) => <p class="about-p reveal">{p}</p>)}
-        <blockquote class="principle reveal">
-          <Icon name="quote" class="q" />
-          <p>{profile.principle}</p>
-        </blockquote>
-      </div>
-      <aside class="facts reveal" aria-label="At a glance">
-        <h3 class="facts-title">At a glance</h3>
-        <ul>
-          <li><span>Led</span>The Danabot technical team at Part AI Research Center, 2022–2024</li>
-          <li><span>Research</span>Funded doctoral research on continual learning for LLMs, University of Limerick</li>
-          <li><span>Industry</span>Applied AI on finance data with Ifac: retrieval-augmented assistants</li>
-          <li><span>Teaching</span>Machine learning and database systems at UL, in Dr. Nikola S. Nikolov’s modules</li>
-          <li><span>Degrees</span>MSc in AI, top of class · PhD in AI, expected 2027</li>
-          <li><span>Languages</span>{profile.languages.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(' · ')}</li>
-        </ul>
-        <div class="awards-mini">
-          {
-            awards.slice(0, 3).map((a) => (
-              <div class="aw">
-                <Icon name="trophy" />
-                <div>
-                  <strong>{a.title}</strong>
-                  <span>{a.detail}</span>
-                </div>
-              </div>
-            ))
-          }
+      <div class="tabs-wrap reveal">
+        <div class="tabs" role="tablist" aria-label="Sections">
+          <button role="tab" id="t-cv" aria-controls="p-cv" aria-selected="true">CV</button>
+          <button role="tab" id="t-pubs" aria-controls="p-pubs" aria-selected="false">Publications</button>
+          <button role="tab" id="t-proj" aria-controls="p-proj" aria-selected="false">Projects</button>
         </div>
-      </aside>
-    </div>
-  </section>
 
-  <!-- RESEARCH -->
-  <section class="section" id="research">
-    <div class="container">
-      <SectionHead
-        num="02"
-        eyebrow="Research"
-        title="What I work on"
-        lede="My PhD asks how LLMs can keep learning without losing what they know. My industry work asks how they behave when real users and real documents arrive."
-        href="/research/"
-        linkLabel="Research overview"
-      />
-      <div class="grid-2 themes">
-        {
-          researchThemes.map((t) => (
-            <article class="card hover theme reveal">
-              <span class="theme-ic">
-                <Icon name={themeIcons[t.key] ?? 'spark'} />
-              </span>
-              <h3>{t.title}</h3>
-              <p>{t.text}</p>
-              <div class="tags">
-                {t.tags.map((x) => (
-                  <span class="chip">{x}</span>
-                ))}
-              </div>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- PUBLICATIONS -->
-  <section class="section" id="publications">
-    <div class="container">
-      <SectionHead num="03" eyebrow="Publications" title="Selected papers" href="/publications/" linkLabel="All publications" />
-      <div class="pubs">
-        {featuredPubs.map((p) => <PubItem pub={p} compact />)}
-      </div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section class="section" id="experience">
-    <div class="container">
-      <SectionHead num="04" eyebrow="Experience" title="Leadership & experience" href="/experience/" linkLabel="Full experience" />
-      <ol class="xp">
-        {
-          experience.map((j) => (
-            <li class="xp-item reveal">
-              <div class="xp-when">{j.period}</div>
-              <div class="xp-body">
-                <h3>
-                  {j.org} <span class="chip">{j.kind === 'industry' ? 'Industry' : 'Academia'}</span>
-                </h3>
-                <p class="xp-roles">{j.roles.map((r) => r.title).join(' · ')}</p>
-                <p class="xp-point">{j.summary}</p>
-              </div>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
-  <!-- WRITING -->
-  <section class="section writing-sec" id="writing">
-    <div class="container">
-      <SectionHead
-        num="05"
-        eyebrow="Writing"
-        title="From Research to Production"
-        lede={SERIES.en.blurb}
-        href="/writing/"
-        linkLabel="All parts"
-      />
-      <div class="lang-tabs reveal" role="tablist" aria-label="Language">
-        <button role="tab" aria-selected="true" data-tab="fa" class="fa" lang="fa">فارسی</button>
-        <button role="tab" aria-selected="false" data-tab="en">English</button>
-      </div>
-      <div class="grid-3" data-panel="fa">
-        {latestFa.map((p) => <PostCard post={p} />)}
-      </div>
-      <div class="grid-3" data-panel="en" hidden>
-        {latestEn.map((p) => <PostCard post={p} />)}
-      </div>
-    </div>
-  </section>
-
-  <!-- NEWS -->
-  <section class="section" id="news">
-    <div class="container news-wrap">
-      <SectionHead num="06" eyebrow="News" title="Recent" />
-      <ul class="news">
-        {
-          news.map((n) => (
-            <li class="reveal">
-              <time>{n.date}</time>
-              <span>
-                {n.href ? (
-                  <a href={n.href} target={n.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
-                    {n.text}
-                  </a>
-                ) : (
-                  n.text
-                )}
-              </span>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="section" id="contact">
-    <div class="container contact-grid">
-      <div class="c-info reveal">
-        <span class="eyebrow">Contact me</span>
-        <h2 class="section-title">Get in touch</h2>
-        <p class="section-lede">
-          For advice on LLM agents and retrieval systems, research collaborations on continual learning and evaluation, or a talk on running LLM systems in production, send me a message. You can attach a file of up to 10 MB.
-        </p>
-        <ul class="channels">
-          {
-            profile.email && (
-              <li>
-                <a href={`mailto:${profile.email}`}>
-                  <Icon name="mail" />
-                  <span><b>Email</b>{profile.email}</span>
-                </a>
-              </li>
-            )
-          }
-          <li>
-            <a href={profile.links.linkedin} target="_blank" rel="me noopener">
-              <Icon name="linkedin" />
-              <span><b>LinkedIn</b>linkedin.com/in/maryaminj</span>
-            </a>
-          </li>
-          <li>
-            <a href={profile.links.scholar} target="_blank" rel="me noopener">
-              <Icon name="scholar" />
-              <span><b>Google Scholar</b>Publications and citations</span>
-            </a>
-          </li>
-          <li>
-            <a href={profile.links.github} target="_blank" rel="me noopener">
-              <Icon name="github" />
-              <span><b>GitHub</b>github.com/MaryNJ1995</span>
-            </a>
-          </li>
-          <li class="static">
-            <Icon name="pin" />
-            <span><b>Location</b>{profile.location}</span>
-          </li>
-        </ul>
-      </div>
-
-      <form
-        class="c-form card reveal"
-        id="contact-form"
-        action={`https://formsubmit.co/${profile.email}`}
-        method="POST"
-        enctype="multipart/form-data"
-      >
-        <input type="hidden" name="_subject" value="New message from marynj1995.github.io" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_next" value="https://marynj1995.github.io/thanks/" />
-        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-
-        <div class="row2">
-          <label>
-            <span>Name</span>
-            <input type="text" name="name" required autocomplete="name" />
-          </label>
-          <label>
-            <span>Email</span>
-            <input type="email" name="email" required autocomplete="email" />
-          </label>
+        <div class="panel" id="p-cv" role="tabpanel" aria-labelledby="t-cv">
+          <ul class="rows">
+            {
+              experience.map((j) => (
+                <li>
+                  <span class="when">{j.period}</span>
+                  <span class="what">
+                    <b>{j.org}</b>
+                    <span>{j.roles.map((r) => r.title).join(' · ')}</span>
+                  </span>
+                </li>
+              ))
+            }
+            {
+              education.map((e) => (
+                <li class="edu">
+                  <span class="when">{e.period}</span>
+                  <span class="what">
+                    <b>{e.degree}</b>
+                    <span>{e.school}</span>
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+          <a class="more" href="/cv/">Full CV <Icon name="arrow" /></a>
         </div>
-        <label>
-          <span>Message</span>
-          <textarea name="message" rows="6" required></textarea>
-        </label>
-        <label class="file">
-          <span>Attachment <em>(optional, up to 10 MB)</em></span>
-          <input type="file" name="attachment" id="cf-file" accept=".pdf,.doc,.docx,.txt,.md,.ppt,.pptx,.xls,.xlsx,.csv,.png,.jpg,.jpeg,.zip" />
-        </label>
-        <p class="cf-error" id="cf-error" role="alert" hidden>The file is larger than 10 MB. Please attach a smaller file or send a link instead.</p>
-        <button class="btn primary send" type="submit"><Icon name="mail" /> Send message</button>
-        <p class="fine">Your message goes straight to my inbox through FormSubmit, after a quick spam check.</p>
-      </form>
+
+        <div class="panel" id="p-pubs" role="tabpanel" aria-labelledby="t-pubs" hidden>
+          <ul class="rows">
+            {
+              publications.map((p) => (
+                <li>
+                  <span class="when">{p.year}</span>
+                  <span class="what">
+                    <a class="t" href={p.links[0]?.url} target="_blank" rel="noopener">
+                      {p.title}
+                    </a>
+                    <span>
+                      {p.authors.includes(ME) && p.authors[0] === ME ? 'Lead author · ' : ''}
+                      {p.venueShort}
+                      {p.award && <em class="aw"> · {p.award}</em>}
+                    </span>
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+          <a class="more" href="/publications/">All publications <Icon name="arrow" /></a>
+        </div>
+
+        <div class="panel" id="p-proj" role="tabpanel" aria-labelledby="t-proj" hidden>
+          <ul class="rows">
+            {
+              ongoing.map((p) => (
+                <li>
+                  <span class="when">{p.status}</span>
+                  <span class="what">
+                    <b>{p.title}</b>
+                    <span>{p.area}</span>
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+          <a class="more" href="/projects/">All projects, including {completed.length} completed <Icon name="arrow" /></a>
+        </div>
+      </div>
     </div>
   </section>
 </Base>
 
 <script>
-  const cf = document.getElementById('contact-form') as HTMLFormElement | null;
-  const cfFile = document.getElementById('cf-file') as HTMLInputElement | null;
-  const cfErr = document.getElementById('cf-error');
-  const tooBig = () => !!cfFile?.files?.[0] && cfFile.files[0].size > 10 * 1024 * 1024;
-  cfFile?.addEventListener('change', () => {
-    if (cfErr) cfErr.hidden = !tooBig();
-  });
-  cf?.addEventListener('submit', (e) => {
-    if (tooBig()) {
-      e.preventDefault();
-      if (cfErr) cfErr.hidden = false;
-    }
-  });
-
-  document.querySelectorAll<HTMLElement>('.lang-tabs').forEach((tabs) => {
-    const root = tabs.parentElement!;
-    tabs.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const t = btn.dataset.tab;
-        tabs.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
-        root.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => {
-          p.hidden = p.dataset.panel !== t;
-          if (!p.hidden) p.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
-        });
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.home .tabs [role="tab"]');
+  tabs.forEach((t) =>
+    t.addEventListener('click', () => {
+      tabs.forEach((x) => {
+        const on = x === t;
+        x.setAttribute('aria-selected', String(on));
+        const panel = document.getElementById(x.getAttribute('aria-controls') || '');
+        if (panel) panel.hidden = !on;
       });
-    });
-  });
+    })
+  );
 </script>
 
 <style>
-  .hero {
+  .home {
     position: relative;
-    padding: 76px 0 40px;
+    padding: 48px 0 32px;
     overflow: hidden;
   }
-  .hero-grid {
+  .home-grid {
     position: absolute;
     inset: -40px 0 0 0;
     z-index: -1;
   }
-  .hero-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: 56px;
-    align-items: center;
+  .intro {
+    max-width: 1000px;
   }
-  .hero-top {
-    display: flex;
-    align-items: center;
-    gap: 14px 18px;
-    flex-wrap: wrap;
-  }
-  .avail {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    color: var(--ink-2);
-    padding: 4px 12px 4px 10px;
-    border: 1px solid var(--aqua-line);
-    background: var(--aqua-soft);
-    border-radius: 999px;
-  }
-  .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 0 3px var(--aqua-soft);
-  }
-  .hero-statement {
+  .name {
     font-family: var(--font-serif);
-    font-size: clamp(24px, 2.6vw, 32px);
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-    color: var(--ink);
-    margin: 0 0 18px;
-    font-variation-settings: 'opsz' 72, 'SOFT' 50;
-  }
-  .hero-statement em {
-    font-style: italic;
-    background: linear-gradient(transparent 60%, var(--aqua-soft) 60%);
-  }
-  .hero-name {
-    font-family: var(--font-serif);
-    font-size: clamp(46px, 6.6vw, 84px);
+    font-size: clamp(44px, 6vw, 76px);
     font-weight: 450;
     letter-spacing: -0.035em;
     line-height: 1;
-    margin: 22px 0 16px;
-    font-variation-settings: 'opsz' 144, 'SOFT' 50, 'WONK' 0;
+    margin: 18px 0 14px;
+    font-variation-settings: 'opsz' 144, 'SOFT' 50;
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    flex-wrap: wrap;
   }
-  .hero-name-fa {
-    display: block;
-    font-size: 0.3em;
+  .name-fa {
+    font-size: 0.32em;
     letter-spacing: 0;
     color: var(--muted);
     font-weight: 500;
-    margin-top: 14px;
-    line-height: 1.4;
   }
-  .hero-role {
-    font-size: 18.5px;
-    line-height: 1.55;
+  .statement {
+    font-family: var(--font-serif);
+    font-size: clamp(21px, 2.2vw, 26px);
+    line-height: 1.3;
+    margin: 0 0 14px;
+    color: var(--ink);
+  }
+  .statement em {
+    background: linear-gradient(transparent 60%, var(--aqua-soft) 60%);
+  }
+  .about {
+    font-size: 17px;
     color: var(--ink-2);
-    max-width: 620px;
+    max-width: 820px;
+    margin-bottom: 16px;
   }
   .hl {
-    color: var(--ink);
-    font-weight: 600;
-    border-bottom: 2px solid var(--aqua);
-  }
-  .hero-tagline {
-    font-size: 17.5px;
-    color: var(--muted);
-    max-width: 600px;
-  }
-  .hero-cta {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px;
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin: 28px 0 22px;
+    gap: 8px;
   }
-  .hero-social {
+  .hl li {
+    font-size: 13.5px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--aqua-soft);
+    border: 1px solid var(--aqua-line);
+    color: var(--ink);
+  }
+  .links {
     display: flex;
     flex-wrap: wrap;
     gap: 6px 18px;
     font-size: 14.5px;
     color: var(--muted);
   }
-  .hero-social a,
-  .hero-social .loc {
+  .links a,
+  .links span {
     display: inline-flex;
     align-items: center;
     gap: 7px;
   }
-  .hero-social a:hover {
+  .links a:hover {
     color: var(--accent);
   }
-  .hero-social :global(svg) {
+  .links :global(svg) {
     width: 16px;
     height: 16px;
   }
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin: 64px 0 0;
+  .tabs-wrap {
+    margin-top: 28px;
     border: 1px solid var(--line);
-    border-radius: var(--radius);
+    border-radius: 14px;
     background: var(--surface);
+    box-shadow: var(--shadow);
     overflow: hidden;
   }
-  .stat {
-    padding: 22px 24px;
-    border-right: 1px solid var(--line);
+  .tabs {
+    display: flex;
+    gap: 2px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-2);
   }
-  .stat:last-child {
-    border-right: 0;
-  }
-  .stat dt {
-    font-family: var(--font-serif);
-    font-size: 38px;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-  }
-  .stat dd {
-    margin: 4px 0 0;
+  .tabs button {
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 14px 16px 12px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: none;
     color: var(--muted);
-    font-size: 14px;
-    line-height: 1.45;
+    cursor: pointer;
   }
-  @media (max-width: 960px) {
-    .hero-inner {
-      grid-template-columns: 1fr;
-      gap: 40px;
-    }
-    .hero-visual {
-      max-width: 560px;
-    }
-    .stats {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .stat:nth-child(2) {
-      border-right: 0;
-    }
-    .stat:nth-child(-n + 2) {
-      border-bottom: 1px solid var(--line);
-    }
+  .tabs button[aria-selected='true'] {
+    color: var(--ink);
+    border-bottom-color: var(--aqua);
   }
-
-  .about {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
-    gap: 56px;
-    align-items: start;
-  }
-  .about-p {
-    font-size: 17.5px;
-    color: var(--ink-2);
-    max-width: 680px;
-  }
-  .principle {
-    margin: 30px 0 0;
-    padding: 22px 24px 22px 58px;
-    position: relative;
-    border-radius: var(--radius);
-    background: var(--accent-soft);
-    border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
-    max-width: 680px;
-  }
-  .principle p {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-size: 19px;
-    line-height: 1.55;
-    font-style: italic;
+  .tabs button:hover {
     color: var(--ink);
   }
-  .principle :global(.q) {
-    position: absolute;
-    left: 20px;
-    top: 24px;
-    width: 22px;
-    height: 22px;
+  .panel {
+    padding: 8px 24px 18px;
+  }
+  .rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .rows li {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 18px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .rows li.edu b {
+    font-weight: 550;
+  }
+  .when {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .what {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .what b,
+  .what .t {
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .what .t:hover {
     color: var(--accent);
   }
-  .facts {
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--surface);
-    padding: 26px;
-    position: sticky;
-    top: 96px;
-  }
-  .facts-title {
-    font-size: 13px;
-    font-family: var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+  .what > span {
+    font-size: 14px;
     color: var(--muted);
-    font-weight: 500;
-    margin-bottom: 14px;
-  }
-  .facts ul {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 18px;
-  }
-  .facts li {
-    display: grid;
-    grid-template-columns: 82px 1fr;
-    gap: 10px;
-    padding: 10px 0;
-    border-top: 1px solid var(--line);
-    font-size: 14.5px;
-    line-height: 1.5;
-  }
-  .facts li span {
-    color: var(--muted);
-    font-size: 13px;
-  }
-  .awards-mini {
-    display: grid;
-    gap: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .aw {
-    display: flex;
-    gap: 12px;
-    padding: 12px 14px;
-    border-radius: 10px;
-    background: var(--gold-soft);
-    font-size: 13.5px;
-    line-height: 1.45;
-  }
-  .aw :global(svg) {
-    width: 18px;
-    height: 18px;
-    color: var(--gold);
-    flex: none;
-    margin-top: 2px;
-  }
-  .aw strong {
-    display: block;
-    color: var(--ink);
-  }
-  .aw span {
-    color: var(--muted);
-  }
-  @media (max-width: 960px) {
-    .about {
-      grid-template-columns: 1fr;
-    }
-    .facts {
-      position: static;
-    }
-  }
-
-  .theme {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .theme h3 {
-    font-size: 18px;
-    line-height: 1.3;
-  }
-  .theme p {
-    color: var(--muted);
-    font-size: 14.5px;
-    line-height: 1.65;
-    margin: 0;
-  }
-  .theme .tags {
-    margin-top: auto;
-    padding-top: 6px;
-  }
-  .theme-ic {
-    width: 40px;
-    height: 40px;
-    border-radius: 11px;
-    display: grid;
-    place-items: center;
-    background: var(--accent-soft);
-    color: var(--accent);
-  }
-  .theme-ic :global(svg) {
-    width: 20px;
-    height: 20px;
-  }
-  .pubs {
-    border-top: 1px solid var(--line);
-  }
-
-  .xp {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    border-top: 1px solid var(--line);
-  }
-  .xp-item {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: 24px;
-    padding: 26px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .xp-when {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--muted);
-    padding-top: 4px;
-  }
-  .xp-body h3 {
-    font-size: 20px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .xp-roles {
-    color: var(--accent);
-    font-weight: 550;
-    font-size: 15px;
-    margin: 6px 0 8px;
-  }
-  .xp-point {
-    color: var(--muted);
-    margin: 0;
-    max-width: 760px;
-  }
-  @media (max-width: 720px) {
-    .xp-item {
-      grid-template-columns: 1fr;
-      gap: 6px;
-    }
-  }
-
-  .proj {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .proj-top {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .proj h3 {
-    font-size: 20px;
-  }
-  .proj p {
-    color: var(--muted);
-    margin: 0;
-    font-size: 15px;
-  }
-  .proj-links {
-    display: flex;
-    gap: 16px;
-    margin-top: auto;
-    padding-top: 4px;
-    font-size: 14px;
-  }
-
-  .lang-tabs {
-    display: inline-flex;
-    padding: 4px;
-    border: 1px solid var(--line);
-    border-radius: 11px;
-    background: var(--surface);
-    margin-bottom: 22px;
-  }
-  .lang-tabs button {
-    border: 0;
-    background: transparent;
-    color: var(--muted);
-    padding: 7px 16px;
-    border-radius: 8px;
-    font: inherit;
-    font-size: 14.5px;
-    cursor: pointer;
-  }
-  .lang-tabs button.fa {
-    font-family: var(--font-fa);
-  }
-  .lang-tabs button[aria-selected='true'] {
-    background: var(--ink);
-    color: var(--bg);
-  }
-
-  .news {
-    max-width: 900px;
-  }
-  .news {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    border-top: 1px solid var(--line);
-  }
-  .news li {
-    display: grid;
-    grid-template-columns: 110px 1fr;
-    gap: 20px;
-    padding: 15px 0;
-    border-bottom: 1px solid var(--line);
-    font-size: 15.5px;
-  }
-  .news time {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--muted);
-    padding-top: 2px;
-  }
-  .news a {
-    border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-  }
-  .news a:hover {
-    color: var(--accent);
-  }
-
-  .contact-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-    gap: 48px;
-    align-items: start;
-  }
-  .channels {
-    list-style: none;
-    padding: 0;
-    margin: 28px 0 0;
-    border-top: 1px solid var(--line);
-  }
-  .channels li > a,
-  .channels li.static {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 14px 4px;
-    border-bottom: 1px solid var(--line);
-  }
-  .channels li > a:hover {
-    background: var(--aqua-soft);
-  }
-  .channels :global(svg) {
-    width: 20px;
-    height: 20px;
-    color: var(--accent);
-    flex: none;
-  }
-  .channels span {
-    display: flex;
-    flex-direction: column;
-    font-size: 15px;
-    color: var(--muted);
-    line-height: 1.4;
-  }
-  .channels b {
-    color: var(--ink);
-    font-weight: 600;
-    font-size: 14px;
-  }
-  .c-form {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding: 32px;
-    background:
-      radial-gradient(80% 70% at 100% 0%, var(--aqua-soft), transparent 65%),
-      var(--surface);
-  }
-  .row2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-  .c-form label {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    font-size: 14px;
-    font-weight: 550;
-    color: var(--ink);
-  }
-  .c-form label em {
     font-style: normal;
-    font-weight: 400;
-    color: var(--muted);
+    color: var(--gold-ink);
+    font-weight: 550;
   }
-  .c-form input[type='text'],
-  .c-form input[type='email'],
-  .c-form textarea {
-    font: inherit;
-    font-size: 15px;
-    font-weight: 400;
-    color: var(--ink);
-    background: var(--bg);
-    border: 1px solid var(--line-2);
-    border-radius: 9px;
-    padding: 11px 13px;
-    transition: border-color 0.15s, box-shadow 0.15s;
-    width: 100%;
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 14.5px;
   }
-  .c-form textarea {
-    resize: vertical;
-    min-height: 140px;
+  .more :global(svg) {
+    width: 15px;
+    height: 15px;
   }
-  .c-form input:focus,
-  .c-form textarea:focus {
-    outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--aqua-soft);
-  }
-  .c-form input[type='file'] {
-    font: inherit;
-    font-size: 14px;
-    font-weight: 400;
-    color: var(--muted);
-    padding: 10px;
-    border: 1px dashed var(--line-2);
-    border-radius: 9px;
-    background: var(--bg);
-  }
-  .c-form input[type='file']::file-selector-button {
-    font: inherit;
-    font-size: 13.5px;
-    margin-right: 12px;
-    padding: 6px 12px;
-    border-radius: 7px;
-    border: 1px solid var(--line-2);
-    background: var(--surface);
-    color: var(--ink);
-    cursor: pointer;
-  }
-  .hp {
-    position: absolute;
-    left: -9999px;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-  }
-  .send {
-    align-self: flex-start;
-    height: 46px;
-    padding: 0 22px;
-    font-size: 15px;
-  }
-  .cf-error {
-    margin: 0;
-    color: var(--coral);
-    font-size: 14px;
-  }
-  .fine {
-    margin: 0;
-    font-size: 13px;
-    color: var(--muted);
-  }
-  @media (max-width: 900px) {
-    .contact-grid {
-      grid-template-columns: 1fr;
-      gap: 32px;
+  @media (max-width: 640px) {
+    .home {
+      padding-top: 36px;
     }
-  }
-  @media (max-width: 560px) {
-    .row2 {
+    .rows li {
       grid-template-columns: 1fr;
+      gap: 2px;
     }
-    .c-form {
-      padding: 22px;
+    .panel {
+      padding: 6px 16px 16px;
+    }
+    .what b,
+    .what .t,
+    .what > span {
+      white-space: normal;
     }
   }
 </style>
