@@ -1,0 +1,314 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { profile, skills } from '../data/profile';
+import { publications, underReview, ME } from '../data/publications';
+import { experience, education, awards, teaching } from '../data/career';
+---
+
+<Base title="CV" description="Curriculum vitae of Maryam Najafi, AI researcher and applied scientist.">
+  <div class="container cv-wrap">
+    <div class="cv-bar no-print">
+      <span class="eyebrow">Curriculum vitae</span>
+      <button class="btn primary" type="button" onclick="window.print()"><Icon name="print" /> Print or save as PDF</button>
+    </div>
+
+    <article class="cv">
+      <header class="cv-head">
+        <div>
+          <h1>{profile.name}</h1>
+          <p class="cv-role">AI Researcher · LLMs, continual learning, RAG and multi-agent systems</p>
+        </div>
+        <ul class="cv-contact">
+          <li>{profile.location}</li>
+          {profile.email && <li>{profile.email}</li>}
+          <li>linkedin.com/in/maryaminj</li>
+          <li>github.com/MaryNJ1995</li>
+          <li>marynj1995.github.io</li>
+        </ul>
+      </header>
+
+      <section>
+        <h2>Profile</h2>
+        <p>{profile.intro[0]}</p>
+        <p>{profile.intro[1]}</p>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+        {
+          experience.map((j) => (
+            <div class="entry">
+              <div class="e-row">
+                <strong>{j.org}</strong>
+                <span>{j.period}</span>
+              </div>
+              <div class="e-sub">
+                {j.roles.map((r) => `${r.title} (${r.period})`).join(' · ')} · {j.place}
+              </div>
+              <ul>
+                {j.points.map((p) => (
+                  <li>{p}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        {
+          education.map((e) => (
+            <div class="entry">
+              <div class="e-row">
+                <strong>{e.degree}</strong>
+                <span>{e.period}</span>
+              </div>
+              <div class="e-sub">{e.school}</div>
+              <ul>
+                {e.points.map((p) => (
+                  <li>{p}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </section>
+
+      <section>
+        <h2>Publications</h2>
+        <ol class="pubs">
+          {
+            publications.map((p) => (
+              <li>
+                {p.authors.map((a, i) => (
+                  <>
+                    {a === ME ? <strong>{a}</strong> : a}
+                    {i < p.authors.length - 1 ? ', ' : ''}
+                  </>
+                ))}
+                . ({p.year}). {p.title}. <em>{p.venue}</em>.{p.award && <> <b class="aw">{p.award}.</b></>}
+              </li>
+            ))
+          }
+        </ol>
+        {
+          underReview.length > 0 && (
+            <>
+              <h3>Under review</h3>
+              <ul>
+                {underReview.map((p) => (
+                  <li>
+                    {p.authors.map((a, i) => (
+                      <>
+                        {a === ME ? <strong>{a}</strong> : a}
+                        {i < p.authors.length - 1 ? ', ' : ''}
+                      </>
+                    ))}
+                    . {p.title}. <em>{p.venue}</em>.
+                  </li>
+                ))}
+              </ul>
+            </>
+          )
+        }
+      </section>
+
+      <section>
+        <h2>Teaching</h2>
+        <ul>
+          {
+            teaching.map((c) => (
+              <li>
+                <strong>{c.code === 'UL' ? '' : `${c.code} `}{c.title}</strong>, University of Limerick ({c.level.toLowerCase()}), {c.term}: {c.role.toLowerCase()}.
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section>
+        <h2>Awards & funding</h2>
+        <ul>
+          {
+            awards.map((a) => (
+              <li>
+                <strong>{a.title}</strong>, {a.detail} ({a.year}).
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <dl class="skills">
+          {
+            skills.map((g) => (
+              <>
+                <dt>{g.group}</dt>
+                <dd>{g.items.join(', ')}</dd>
+              </>
+            ))
+          }
+        </dl>
+      </section>
+
+      <section>
+        <h2>Languages</h2>
+        <p>{profile.languages.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(' · ')}</p>
+      </section>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .cv-wrap {
+    max-width: 900px;
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  .cv-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  .cv {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 52px 56px;
+    box-shadow: var(--shadow);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .cv-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding-bottom: 22px;
+    border-bottom: 2px solid var(--aqua);
+    margin-bottom: 8px;
+  }
+  .cv-head h1 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 40px;
+    letter-spacing: -0.02em;
+  }
+  .cv-role {
+    color: var(--accent);
+    margin: 6px 0 0;
+    font-weight: 550;
+  }
+  .cv-contact {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-align: right;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+  .cv section {
+    padding-top: 20px;
+  }
+  .cv h2 {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .cv h3 {
+    font-size: 14px;
+    margin: 14px 0 6px;
+  }
+  .entry {
+    margin-bottom: 14px;
+  }
+  .e-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .e-row span {
+    color: var(--muted);
+    font-size: 13.5px;
+    font-family: var(--font-mono);
+  }
+  .e-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .cv ul,
+  .cv ol {
+    margin: 4px 0 0;
+    padding-left: 18px;
+  }
+  .cv li {
+    margin-bottom: 4px;
+  }
+  .pubs li {
+    margin-bottom: 8px;
+  }
+  .aw {
+    color: var(--gold-ink);
+  }
+  .skills {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 6px 16px;
+    margin: 0;
+  }
+  .skills dt {
+    font-weight: 600;
+  }
+  .skills dd {
+    margin: 0;
+    color: var(--ink-2);
+  }
+  @media (max-width: 640px) {
+    .cv {
+      padding: 28px 22px;
+    }
+    .cv-contact {
+      text-align: left;
+    }
+    .skills {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media print {
+    .cv-wrap {
+      padding: 0;
+      max-width: none;
+    }
+    .cv {
+      border: 0;
+      box-shadow: none;
+      padding: 0;
+      font-size: 10.5pt;
+    }
+    .cv-head {
+      border-bottom-color: #176b70;
+    }
+    .cv h2 {
+      color: #176b70;
+    }
+    .entry,
+    .pubs li {
+      break-inside: avoid;
+    }
+  }
+</style>

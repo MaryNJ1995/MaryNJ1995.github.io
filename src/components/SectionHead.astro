@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  num?: string;
+  eyebrow: string;
+  title: string;
+  lede?: string;
+  href?: string;
+  linkLabel?: string;
+}
+const { num, eyebrow, title, lede, href, linkLabel = 'See all' } = Astro.props;
+---
+
+<div class="section-head reveal">
+  <div>
+    <span class="eyebrow">{num && <span class="num">{num}</span>}{eyebrow}</span>
+    <h2 class="section-title">{title}</h2>
+    {lede && <p class="section-lede">{lede}</p>}
+  </div>
+  {
+    href && (
+      <a class="link" href={href}>
+        {linkLabel} <Icon name="arrow" />
+      </a>
+    )
+  }
+</div>

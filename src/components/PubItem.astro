@@ -1,0 +1,212 @@
+---
+import Icon from './Icon.astro';
+import { ME, type Pub } from '../data/publications';
+interface Props {
+  pub: Pub;
+  compact?: boolean;
+}
+const { pub, compact = false } = Astro.props;
+const typeLabel = pub.type === 'journal' ? 'Journal' : pub.type === 'under-review' ? 'Under review' : 'Conference & shared task';
+---
+
+<article class="pub reveal" id={compact ? undefined : pub.id} data-type={pub.type} data-award={pub.award || pub.featured ? '1' : '0'}>
+  <div class="pub-meta">
+    <span class="pub-year">{pub.year}</span>
+    <span class:list={['chip', pub.type === 'journal' ? 'accent' : pub.type === 'under-review' ? '' : 'teal']}>{pub.venueShort}</span>
+    {
+      pub.award && (
+        <span class="chip gold">
+          <Icon name="trophy" class="ic" /> {pub.award}
+        </span>
+      )
+    }
+  </div>
+  <h3 class="pub-title">{pub.title}</h3>
+  <p class="pub-authors">
+    {
+      pub.authors.map((a, i) => (
+        <>
+          <span class:list={[{ me: a === ME }]}>
+            {a}
+            {pub.equal && i < 2 && <sup title="Equal contribution">*</sup>}
+          </span>
+          {i < pub.authors.length - 1 && ', '}
+        </>
+      ))
+    }
+  </p>
+  {!compact && <p class="pub-venue">{pub.venue}</p>}
+  <p class="pub-summary">{pub.summary}</p>
+  {
+    !compact && pub.contribution && (
+      <p class="pub-contrib">
+        <strong>My role.</strong> {pub.contribution}
+      </p>
+    )
+  }
+  <div class="pub-links">
+    {
+      pub.links.map((l) => (
+        <a class="btn small" href={l.url} target="_blank" rel="noopener">
+          <Icon name={l.label === 'Code' || l.label.includes('code') ? 'code' : 'file'} />
+          {l.label}
+        </a>
+      ))
+    }
+    {
+      !compact && pub.bibtex && (
+        <details class="bib">
+          <summary class="btn small">
+            <Icon name="quote" /> BibTeX
+          </summary>
+          <div class="bib-box">
+            <pre>{pub.bibtex}</pre>
+            <button class="btn small copy" type="button" data-copy={pub.bibtex}>
+              <Icon name="copy" /> Copy
+            </button>
+          </div>
+        </details>
+      )
+    }
+  </div>
+  <span class="sr-only">{typeLabel}</span>
+</article>
+
+<style>
+  .pub {
+    position: relative;
+    padding: 26px 0 28px;
+    border-bottom: 1px solid var(--line);
+  }
+  .pub-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .pub-year {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .ic {
+    width: 14px;
+    height: 14px;
+  }
+  .pub-title {
+    font-family: var(--font-serif);
+    font-size: 21px;
+    line-height: 1.35;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    margin-bottom: 8px;
+    max-width: 880px;
+    font-variation-settings: 'opsz' 48;
+  }
+  .pub[data-award='1']::before {
+    content: '';
+    position: absolute;
+    left: -18px;
+    top: 30px;
+    bottom: 30px;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--aqua);
+  }
+  .pub-authors {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .pub-authors .me {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--aqua);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .pub-venue {
+    font-size: 14px;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+  .pub-summary {
+    color: var(--ink-2);
+    max-width: 860px;
+    margin-bottom: 10px;
+  }
+  .pub-contrib {
+    font-size: 14.5px;
+    color: var(--muted);
+    max-width: 860px;
+    border-left: 2px solid var(--accent);
+    padding-left: 12px;
+  }
+  .pub-contrib strong {
+    color: var(--ink);
+  }
+  .pub-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: flex-start;
+    margin-top: 14px;
+  }
+  .bib summary {
+    list-style: none;
+  }
+  .bib summary::-webkit-details-marker {
+    display: none;
+  }
+  .bib[open] summary {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .bib-box {
+    position: relative;
+    margin-top: 10px;
+    width: min(860px, calc(100vw - 48px));
+  }
+  .bib-box pre {
+    margin: 0;
+    padding: 16px 18px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.6;
+    overflow-x: auto;
+    color: var(--ink-2);
+  }
+  .bib-box .copy {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('button.copy[data-copy]').forEach((b) => {
+    if (b.dataset.bound) return;
+    b.dataset.bound = '1';
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy || '');
+        const old = b.innerHTML;
+        b.textContent = 'Copied';
+        setTimeout(() => (b.innerHTML = old), 1400);
+      } catch {}
+    });
+  });
+</script>

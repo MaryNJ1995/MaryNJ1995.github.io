@@ -1,0 +1,80 @@
+---
+import { formatDate, faDigits, readingMinutes, type Post } from '../lib/posts';
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const { lang, part, slug, date, title, summary } = post.meta;
+const fa = lang === 'fa';
+const mins = readingMinutes(post);
+---
+
+<a class="post card hover reveal" href={`/writing/${lang}/${slug}/`} lang={lang} dir={fa ? 'rtl' : 'ltr'}>
+  <div class="post-top">
+    <span class="part">{fa ? `قسمت ${faDigits(part)}` : `Part ${part}`}</span>
+    <span class="date">{formatDate(date, lang)} · {fa ? `${faDigits(mins)} دقیقه` : `${mins} min read`}</span>
+  </div>
+  <h3 class="post-title">{title}</h3>
+  <p class="post-sum">{summary}</p>
+  <span class="more">{fa ? 'خواندن ←' : 'Read →'}</span>
+</a>
+
+<style>
+  .post {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+  }
+  .post[lang='fa'] {
+    font-family: var(--font-fa);
+  }
+  .post-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .part {
+    font-family: var(--font-mono);
+    color: var(--accent);
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+  }
+  .post[lang='fa'] .part {
+    font-family: var(--font-fa);
+    letter-spacing: 0;
+    font-weight: 600;
+  }
+  .post-title {
+    font-size: 18.5px;
+    line-height: 1.45;
+    font-weight: 650;
+  }
+  .post[lang='fa'] .post-title {
+    line-height: 1.7;
+  }
+  .post-sum {
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.7;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    unicode-bidi: plaintext;
+  }
+  .post[lang='fa'] .post-sum {
+    line-height: 1.95;
+  }
+  .more {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+</style>

@@ -1,0 +1,134 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { teaching, mentoring } from '../data/career';
+---
+
+<Base title="Teaching" description="Teaching by Maryam Najafi at the University of Limerick: CS4416 Database Systems, CS6401 Database Systems in Practice, CS4168 Data Mining, and labs in NLP, AI, data science and Python.">
+  <PageHero
+    eyebrow="Teaching & mentoring"
+    title="Teaching"
+    lede="Since 2024 I have taught labs and tutorials at the University of Limerick for undergraduate and postgraduate students, from SQL and database design to data mining, NLP and Python. Before that I mentored engineers as a technical team lead."
+  />
+
+  <section class="section" style="padding-top: 24px;">
+    <div class="container">
+      <div class="grid-2">
+        {
+          teaching.map((c) => (
+            <article class="card hover course reveal">
+              <div class="c-top">
+                <span class="code">{c.code}</span>
+                <span class="chip">{c.term}</span>
+              </div>
+              <h2>{c.title}</h2>
+              <p class="meta">
+                <Icon name="cap" /> {c.level} · {c.role}
+              </p>
+              <ul class="topics">
+                {c.topics.map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow reveal">Mentoring & outreach</span>
+      <h2 class="section-title reveal" style="margin-bottom: 28px;">Beyond the classroom</h2>
+      <div class="grid-2">
+        {
+          mentoring.map((m) => (
+            <article class="card reveal">
+              <span class="chip">{m.period}</span>
+              <h3 class="m-title">{m.title}</h3>
+              <p class="m-text">{m.text}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="more reveal">
+        <a class="link" href="/writing/">Read the series <Icon name="arrow" /></a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .course {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .c-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .code {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+  }
+  .course h2 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 26px;
+    margin-top: 6px;
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 14.5px;
+    margin: 0;
+  }
+  .meta :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+  .topics {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    color: var(--ink-2);
+    font-size: 15px;
+    columns: 2;
+    column-gap: 28px;
+  }
+  .topics li {
+    margin-bottom: 6px;
+    break-inside: avoid;
+  }
+  .topics li::marker {
+    color: var(--accent);
+  }
+  .m-title {
+    font-size: 19px;
+    margin: 12px 0 8px;
+  }
+  .m-text {
+    color: var(--muted);
+    margin: 0;
+  }
+  .more {
+    margin-top: 24px;
+  }
+  @media (max-width: 640px) {
+    .topics {
+      columns: 1;
+    }
+  }
+</style>

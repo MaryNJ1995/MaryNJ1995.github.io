@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { projects } from '../data/projects';
+import { profile } from '../data/profile';
+
+const groups = [
+  { key: 'research', title: 'Research systems', lede: 'Methods built for papers and shared tasks, with code.' },
+  { key: 'industry', title: 'Industry systems', lede: 'Production work for banking and healthcare clients at Part AI. The code belongs to the clients, so these have no links.' },
+  { key: 'open-source', title: 'Open source & datasets', lede: 'Smaller tools and benchmark code on GitHub.' },
+] as const;
+---
+
+<Base title="Projects" description="Projects by Maryam Najafi: continual LoRA research, a multi-agent medical assistant, a University of Limerick RAG assistant, BinocularsLLM, ToxiCleanse RL and more.">
+  <PageHero eyebrow="Projects" title="Things I've built" lede="From a PhD research programme to production chatbots and award-winning shared-task systems.">
+    <div style="margin-top: 24px;" class="reveal">
+      <a class="btn" href={profile.links.github} target="_blank" rel="noopener"><Icon name="github" /> github.com/MaryNJ1995</a>
+    </div>
+  </PageHero>
+
+  {
+    groups.map((g, gi) => (
+      <section class="section" style={gi === 0 ? 'padding-top: 24px;' : undefined}>
+        <div class="container">
+          <h2 class="g-title reveal">{g.title}</h2>
+          <p class="g-lede reveal">{g.lede}</p>
+          <div class="grid-3">
+            {projects
+              .filter((p) => p.kind === g.key)
+              .map((p) => (
+                <article class="card hover proj reveal">
+                  <div class="top">
+                    <span class="chip">{p.year}</span>
+                    {p.highlight && <span class="chip gold">{p.highlight}</span>}
+                  </div>
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
+                  <div class="tags">
+                    {p.stack.map((s) => (
+                      <span class="chip">{s}</span>
+                    ))}
+                  </div>
+                  {p.links && (
+                    <div class="links">
+                      {p.links.map((l) => (
+                        <a class="link" href={l.url} target="_blank" rel="noopener">
+                          {l.label} <Icon name="external" />
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </article>
+              ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  .g-title {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 32px;
+  }
+  .g-lede {
+    color: var(--muted);
+    margin: 8px 0 28px;
+  }
+  .proj {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .top {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .proj h3 {
+    font-size: 18.5px;
+    line-height: 1.35;
+  }
+  .proj p {
+    color: var(--muted);
+    font-size: 14.5px;
+    margin: 0;
+  }
+  .links {
+    display: flex;
+    gap: 16px;
+    margin-top: auto;
+    padding-top: 4px;
+    font-size: 14px;
+  }
+</style>

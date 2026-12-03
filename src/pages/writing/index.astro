@@ -1,0 +1,156 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import Icon from '../../components/Icon.astro';
+import { postsByLang, SERIES, faDigits } from '../../lib/posts';
+import { profile } from '../../data/profile';
+
+const fa = postsByLang('fa');
+const en = postsByLang('en');
+---
+
+<Base
+  title="Writing · نوشته‌ها"
+  description="From Research to Production (از ریسرچ تا پروداکشن): a bilingual series by Maryam Najafi on how LLM systems are built, evaluated and run in production."
+  alternate={[{ lang: 'fa', href: '/writing/' }, { lang: 'en', href: '/writing/' }]}
+>
+  <header class="page-hero">
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="container head">
+      <div class="col en-col">
+        <span class="eyebrow reveal">Writing · series</span>
+        <h1 class="page-title reveal">{SERIES.en.name}</h1>
+        <p class="page-lede reveal">{SERIES.en.blurb}</p>
+      </div>
+      <div class="col fa-col reveal" lang="fa" dir="rtl">
+        <span class="fa-eyebrow">سری آموزشی</span>
+        <h2 class="fa-title">{SERIES.fa.name}</h2>
+        <p class="fa-lede">{SERIES.fa.blurb}</p>
+        <p class="fa-count">{faDigits(fa.length)} قسمت منتشر شده</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top: 16px;">
+    <div class="container">
+      <div class="bar reveal">
+        <div class="lang-tabs" role="tablist" aria-label="Language">
+          <button role="tab" aria-selected="true" data-tab="fa" class="fa" lang="fa">فارسی</button>
+          <button role="tab" aria-selected="false" data-tab="en">English</button>
+        </div>
+        <a class="link" href={`${profile.links.linkedin}/recent-activity/all/`} target="_blank" rel="noopener">
+          Follow on LinkedIn <Icon name="external" />
+        </a>
+      </div>
+      <div class="grid-3" data-panel="fa">
+        {fa.map((p) => <PostCard post={p} />)}
+      </div>
+      <div class="grid-3" data-panel="en" hidden>
+        {en.map((p) => <PostCard post={p} />)}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const tabs = document.querySelector('.lang-tabs');
+  const pick = (t: string) => {
+    tabs?.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String((b as HTMLElement).dataset.tab === t)));
+    document.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => {
+      p.hidden = p.dataset.panel !== t;
+      if (!p.hidden) p.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+    });
+    try {
+      localStorage.setItem('writing-lang', t);
+    } catch {}
+  };
+  tabs?.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((b) => b.addEventListener('click', () => pick(b.dataset.tab!)));
+  const hash = location.hash.replace('#', '');
+  let saved = null;
+  try {
+    saved = localStorage.getItem('writing-lang');
+  } catch {}
+  const start = hash === 'en' || hash === 'fa' ? hash : saved;
+  if (start === 'en') pick('en');
+</script>
+
+<style>
+  .head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: end;
+  }
+  .fa-col {
+    font-family: var(--font-fa);
+    border-inline-start: 1px solid var(--line-2);
+    padding-inline-start: 32px;
+  }
+  .fa-eyebrow {
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .fa-title {
+    font-size: clamp(30px, 3.6vw, 44px);
+    font-weight: 800;
+    letter-spacing: 0;
+    margin: 10px 0 14px;
+    line-height: 1.4;
+  }
+  .fa-lede {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 2;
+  }
+  .fa-count {
+    font-size: 14px;
+    color: var(--ink-2);
+    font-weight: 600;
+    margin: 0;
+  }
+  .bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .lang-tabs {
+    display: inline-flex;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--surface);
+  }
+  .lang-tabs button {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    padding: 7px 16px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14.5px;
+    cursor: pointer;
+  }
+  .lang-tabs button.fa {
+    font-family: var(--font-fa);
+  }
+  .lang-tabs button[aria-selected='true'] {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  @media (max-width: 860px) {
+    .head {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .fa-col {
+      border-inline-start: 0;
+      padding-inline-start: 0;
+      border-top: 1px solid var(--line-2);
+      padding-top: 24px;
+    }
+  }
+</style>

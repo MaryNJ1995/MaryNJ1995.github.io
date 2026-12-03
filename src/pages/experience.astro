@@ -1,0 +1,288 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { experience, education, awards } from '../data/career';
+import { profile, skills } from '../data/profile';
+---
+
+<Base title="Experience" description="Experience of Maryam Najafi: Ifac, University of Limerick, and four and a half years at Part AI Research Center building LLM systems for banking and healthcare.">
+  <PageHero
+    eyebrow="Experience"
+    title="Six years between research and production"
+    lede="Four and a half years building LLM and NLP systems for banking and healthcare clients, two and a half of them leading the team; then a funded PhD, university teaching and RAG work on financial data."
+  />
+
+  <section class="section" style="padding-top: 20px;">
+    <div class="container">
+      <ol class="tl">
+        {
+          experience.map((j) => (
+            <li class="tl-item reveal">
+              <div class="tl-dot" aria-hidden="true" />
+              <div class="tl-head">
+                <div>
+                  <h2>{j.org}</h2>
+                  <p class="place">
+                    <Icon name="pin" /> {j.place}
+                  </p>
+                </div>
+                <span class="period">{j.period}</span>
+              </div>
+              <div class="roles">
+                {j.roles.map((r) => (
+                  <div class="role">
+                    <strong>{r.title}</strong>
+                    <span>{r.period}</span>
+                  </div>
+                ))}
+              </div>
+              <ul class="points">
+                {j.points.map((p) => (
+                  <li>{p}</li>
+                ))}
+              </ul>
+              {j.tags && (
+                <div class="tags">
+                  {j.tags.map((t) => (
+                    <span class="chip">{t}</span>
+                  ))}
+                </div>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two">
+      <div>
+        <span class="eyebrow reveal">Education</span>
+        <h2 class="section-title reveal" style="margin-bottom: 28px;">Degrees</h2>
+        <div class="edu">
+          {
+            education.map((e) => (
+              <article class="card reveal">
+                <span class="chip">{e.period}</span>
+                <h3>{e.degree}</h3>
+                <p class="school">{e.school}</p>
+                <ul>
+                  {e.points.map((p) => (
+                    <li>{p}</li>
+                  ))}
+                </ul>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow reveal">Recognition</span>
+        <h2 class="section-title reveal" style="margin-bottom: 28px;">Awards & funding</h2>
+        <ul class="awards">
+          {
+            awards.map((a) => (
+              <li class="reveal">
+                <span class="aw-year">{a.year}</span>
+                <div>
+                  <strong>
+                    <Icon name="trophy" /> {a.title}
+                  </strong>
+                  <span>{a.detail}</span>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+        <h3 class="sub reveal">Languages</h3>
+        <div class="tags reveal">
+          {profile.languages.map((l) => <span class="chip">{l.name} · {l.level}</span>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow reveal">Skills</span>
+      <h2 class="section-title reveal" style="margin-bottom: 28px;">What I work with</h2>
+      <div class="grid-4">
+        {
+          skills.map((g) => (
+            <div class="card reveal">
+              <h3 class="sk">{g.group}</h3>
+              <div class="tags">
+                {g.items.map((s) => (
+                  <span class="chip">{s}</span>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .tl {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 28px;
+    border-left: 1px solid var(--line-2);
+  }
+  .tl-item {
+    position: relative;
+    padding: 6px 0 52px;
+  }
+  .tl-item:last-child {
+    padding-bottom: 6px;
+  }
+  .tl-dot {
+    position: absolute;
+    left: -35px;
+    top: 12px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 3px solid var(--accent);
+  }
+  .tl-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: baseline;
+  }
+  .tl-head h2 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 30px;
+  }
+  .place {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 14.5px;
+    margin: 6px 0 0;
+  }
+  .place :global(svg) {
+    width: 15px;
+    height: 15px;
+  }
+  .period {
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 16px;
+  }
+  .role {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    font-size: 14.5px;
+  }
+  .role strong {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .role span {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .points {
+    margin: 0 0 16px;
+    padding-left: 18px;
+    max-width: 860px;
+    color: var(--ink-2);
+  }
+  .points li {
+    margin: 0 0 8px;
+  }
+  .points li::marker {
+    color: var(--accent);
+  }
+  .two {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 56px;
+  }
+  .edu {
+    display: grid;
+    gap: 14px;
+  }
+  .edu h3 {
+    font-size: 19px;
+    margin: 12px 0 4px;
+  }
+  .school {
+    color: var(--accent);
+    font-weight: 550;
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+  .edu ul {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+  .awards {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 36px;
+    border-top: 1px solid var(--line);
+  }
+  .awards li {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .aw-year {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+    padding-top: 3px;
+  }
+  .awards strong {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .awards strong :global(svg) {
+    width: 16px;
+    height: 16px;
+    color: var(--gold);
+  }
+  .awards span {
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+  .sub {
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+  .sk {
+    font-size: 16px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 900px) {
+    .two {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
