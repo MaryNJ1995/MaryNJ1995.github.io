@@ -9,7 +9,7 @@ export const profile = {
   location: 'Limerick, Ireland',
   affiliation: 'University of Limerick',
   // Leave empty to hide the email button. Fill in to show it on the home and contact sections.
-  email: '',
+  email: 'najafi.maryam@ul.ie',
   links: {
     scholar: 'https://scholar.google.com/citations?user=puRlOcwAAAAJ&hl=en',
     github: 'https://github.com/MaryNJ1995',

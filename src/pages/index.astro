@@ -264,12 +264,12 @@ const themeIcons: Record<string, string> = { continual: 'layers', peft: 'spark',
           <span class="eyebrow">Contact</span>
           <h2 class="section-title">Let's talk about research, LLM systems or a role.</h2>
           <p class="section-lede">
-            I'm open to collaborations and to Applied Scientist, LLM / GenAI Engineer and NLP roles in Ireland or remote. The quickest way to reach me is a message on LinkedIn.
+            I'm open to collaborations and to Applied Scientist, LLM / GenAI Engineer and NLP roles in Ireland or remote. Email me or send a message on LinkedIn.
           </p>
         </div>
         <div class="contact-actions">
-          <a class="btn primary" href={profile.links.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" /> Message on LinkedIn</a>
-          {profile.email && <a class="btn" href={`mailto:${profile.email}`}><Icon name="mail" /> {profile.email}</a>}
+          {profile.email && <a class="btn primary" href={`mailto:${profile.email}`}><Icon name="mail" /> {profile.email}</a>}
+          <a class:list={['btn', { primary: !profile.email }]} href={profile.links.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" /> Message on LinkedIn</a>
           <a class="btn" href={profile.links.github} target="_blank" rel="noopener"><Icon name="github" /> GitHub</a>
         </div>
       </div>
