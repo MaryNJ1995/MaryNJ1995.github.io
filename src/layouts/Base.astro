@@ -35,7 +35,7 @@ const nav = [
 ];
 const isCurrent = (href: string) => !href.includes('#') && (path === href || path.startsWith(href));
 
-const sameAs = [profile.links.scholar, profile.links.linkedin, profile.links.github, profile.links.acl];
+const sameAs = [profile.links.scholar, profile.links.orcid, profile.links.linkedin, profile.links.github, profile.links.acl];
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -163,6 +163,7 @@ const jsonLd = {
             {profile.email && <li><a href={`mailto:${profile.email}`}><Icon name="mail" /><span><b>Email</b>{profile.email}</span></a></li>}
             <li><a href={profile.links.linkedin} target="_blank" rel="me noopener"><Icon name="linkedin" /><span><b>LinkedIn</b>maryaminj</span></a></li>
             <li><a href={profile.links.scholar} target="_blank" rel="me noopener"><Icon name="scholar" /><span><b>Google Scholar</b>Publications</span></a></li>
+            <li><a href={profile.links.orcid} target="_blank" rel="me noopener"><Icon name="orcid" /><span><b>ORCID</b>0000-0001-5025-2044</span></a></li>
             <li><a href={profile.links.github} target="_blank" rel="me noopener"><Icon name="github" /><span><b>GitHub</b>MaryNJ1995</span></a></li>
             <li class="static"><Icon name="pin" /><span><b>Location</b>{profile.location}</span></li>
           </ul>
@@ -178,6 +179,7 @@ const jsonLd = {
         </div>
         <div class="socials">
           <a href={profile.links.scholar} aria-label="Google Scholar" rel="me noopener" target="_blank"><Icon name="scholar" /></a>
+          <a href={profile.links.orcid} aria-label="ORCID" rel="me noopener" target="_blank"><Icon name="orcid" /></a>
           <a href={profile.links.linkedin} aria-label="LinkedIn" rel="me noopener" target="_blank"><Icon name="linkedin" /></a>
           <a href={profile.links.github} aria-label="GitHub" rel="me noopener" target="_blank"><Icon name="github" /></a>
           {profile.email && <a href={`mailto:${profile.email}`} aria-label="Email"><Icon name="mail" /></a>}
